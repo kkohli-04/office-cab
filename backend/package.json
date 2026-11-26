@@ -14,7 +14,7 @@
     "seed": "node src/db/seed.js",
     "seed:dev": "node src/db/seed.js --dev",
     "jobs": "node -e \"require('./src/jobs').runAll().then(r=>{console.log(r);return require('./src/db').closeDb()})\"",
-    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "test": "node scripts/test.js",
     "build:web": "node scripts/build-frontend.js"
   },
   "dependencies": {}

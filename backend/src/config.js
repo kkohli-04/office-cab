@@ -6,9 +6,12 @@ const path = require('node:path');
 function loadEnvFile(file) {
   if (!fs.existsSync(file)) return;
   for (const line of fs.readFileSync(file, 'utf8').split('\n')) {
-    const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+    const m = line.replace(/\r$/, '').match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)$/);
     if (!m || process.env[m[1]] !== undefined) continue;
-    process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
+    let v = m[2].trim();
+    const q = v.match(/^(["'])(.*)\1/);                   // "quoted value" keeps a # inside it
+    v = q ? q[2] : v.startsWith('#') ? '' : v.replace(/\s+#.*$/, '').trim(); // otherwise " # comment" at the end is dropped
+    process.env[m[1]] = v;
   }
 }
 loadEnvFile(path.join(__dirname, '..', process.env.ENV_FILE || '.env'));
