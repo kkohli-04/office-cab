@@ -1,0 +1,214 @@
+<title>Bloop Commute Cycle</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: four swimlanes (rider, backend, driver, exceptions) read top to bottom in time order, grouped into phases from set-up to renewal. */
+:root{
+  --bg:#f3f5f7; --ink:#14202b; --muted:#566676; --line:#8796a5; --band:#e8edf1;
+  --rider-f:#ffffff; --rider-s:#14202b;
+  --back-f:#d9efe7; --back-s:#17795a;
+  --drv-f:#e3e9f8; --drv-s:#3552a6;
+  --exc-f:#fce8df; --exc-s:#c24d1c;
+  --note-s:#8796a5;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --ink:#e6edf3; --muted:#9aabba; --line:#5f7080; --band:#16202a;
+  --rider-f:#18232d; --rider-s:#e6edf3;
+  --back-f:#12382d; --back-s:#4fd0a0;
+  --drv-f:#1b2646; --drv-s:#8fa7f2;
+  --exc-f:#3b1e12; --exc-s:#f08a5d;
+  --note-s:#5f7080; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --ink:#e6edf3; --muted:#9aabba; --line:#5f7080; --band:#16202a;
+  --rider-f:#18232d; --rider-s:#e6edf3;
+  --back-f:#12382d; --back-s:#4fd0a0;
+  --drv-f:#1b2646; --drv-s:#8fa7f2;
+  --exc-f:#3b1e12; --exc-s:#f08a5d;
+  --note-s:#5f7080; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:6px 0 0;color:var(--muted);max-width:72ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:14px;border-radius:3px;border:1.5px solid;display:inline-block}
+.legend .l-r{background:var(--rider-f);border-color:var(--rider-s)}
+.legend .l-b{background:var(--back-f);border-color:var(--back-s)}
+.legend .l-d{background:var(--drv-f);border-color:var(--drv-s)}
+.legend .l-e{background:var(--exc-f);border-color:var(--exc-s);border-style:dashed}
+.legend .l-n{background:var(--bg);border-color:var(--note-s);border-style:dotted}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.scroll{overflow-x:auto;border:1px solid var(--band);border-radius:10px;background:var(--bg)}
+svg{display:block;min-width:1100px;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);max-width:84ch}
+svg text{font-family:var(--sans);fill:var(--ink)}
+.lane-h{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.phase{font-family:var(--mono);font-size:12px;fill:var(--muted)}
+.phase-t{font-size:12.5px;font-weight:600}
+.n-t{font-size:12.5px;font-weight:600}
+.n-d{font-size:11.5px;fill:var(--muted)}
+.e-l{font-size:11px;font-family:var(--mono);fill:var(--muted)}
+</style>
+<div class="wrap">
+  <div>
+    <h1>Bloop commute cycle · V1</h1>
+    <p class="sub">V1 is Private cab and Private auto on our own EV fleet. One subscription from the rider setting up their commute to the next plan period: what the backend does at each step, where it hands off to a driver, and where it goes to the admin queue. The middle block (Freeze → Drop) repeats every working day, for the morning and evening legs alike. T = pickup time.</p>
+  </div>
+  <div class="legend">
+    <span><i class="l-r"></i>Rider app</span>
+    <span><i class="l-b"></i>Backend, automatic</span>
+    <span><i class="l-d"></i>Driver app</span>
+    <span><i class="l-e"></i>Exception, goes to admin queue</span>
+    <span><i class="l-n"></i>Rule that always applies</span>
+    <span>Hexagon = a decision</span>
+  </div>
+  <figure>
+    <div class="scroll"><svg id="g" role="img" aria-label="Swimlane flowchart of a Bloop commute subscription: set up, quote, pay, place rides on cars, freeze the day before, assign car and driver, remind, start, pickup with start PIN, ride, drop with end PIN, repeat each working day, and renew, with exception exits for blocked set-up, failed payment, no car or driver, running late, no-show, breakdown and failed renewal."></svg></div>
+    <figcaption>Happy path runs down the Backend lane. Dashed red exits are the cases in section 9 of the Bloop Commute PRD; each lands in the admin queue unless the system resolves it itself. All times and limits are the launch defaults in section 2 of the PRD.</figcaption>
+  </figure>
+</div>
+<script>
+(function(){
+var NS='http://www.w3.org/2000/svg';
+var W=1400,LEFT=130,LW=317.5,NW=268,TOP=96,PITCH=106;
+var lanes=['Rider app','Backend','Driver app','Exceptions and always-on'];
+var lx=function(i){return LEFT+LW*i+LW/2};
+var ry=function(r){return TOP+r*PITCH+PITCH/2};
+// kind: r rider, b backend, d driver, e exception, h decision, n note, t terminal
+var N={
+ R1:{l:0,r:0,k:'r',t:'Set up commute',d:'Pin home and office, days, arrive-by and leave-at. Daily office or Hybrid (2–4 days a week)'},
+ B1:{l:1,r:1,k:'h',t:'In zone, car free?',d:'Live zone? Trip ≥ 3 km? Cab or e-auto and a driver free at those times?'},
+ X1:{l:3,r:1,k:'e',t:'Blocked or waitlist',d:'Outside zone → waitlist. No car → nearest times (±30 min) or the other mode'},
+ B2:{l:1,r:2,k:'b',t:'Build quote',d:'Pickup per day = arrive-by − P85 drive − buffer. Flat per-ride price ~2–3% under a normal app fare, never surge'},
+ R2:{l:0,r:3,k:'r',t:'Choose cab or auto, and plan',d:'Daily: week, month, quarter (0 / 3 / 6% off). Hybrid: weekly. AutoPay on by default'},
+ R3:{l:0,r:4,k:'r',t:'Pay',d:'UPI, card or wallet. Online only'},
+ B3:{l:1,r:5,k:'h',t:'Payment captured?',d:''},
+ X2:{l:3,r:5,k:'e',t:'Payment failed or 15 min passed',d:'Nothing created, car time released. Rider retries from the quote'},
+ B5:{l:1,r:6,k:'b',t:'Place rides on cars',d:'Each ride gets a car and shift. Same car next only if drop + drive + 15 min fits before the next pickup'},
+ A0:{l:3,r:6,k:'n',t:'Hybrid: pick days by Sunday EOD',d:'No pick → last week’s days repeat. Charged Sunday night, wallet first. Extra days 12 h ahead if a car is free'},
+ R4:{l:0,r:7,k:'n',t:'Rider can skip, change, cancel',d:'Morning until 20:00 the day before, evening 3 h before. 2 rides a month back as cash, rest to wallet'},
+ B6:{l:1,r:7,k:'b',t:'Start date: Active',d:'Rides created; public holidays skipped and credited to wallet'},
+ F1:{l:3,r:7,k:'n',t:'Same-day changes',d:'Evening later up to +60 min (until 2 h before), earlier if a car is free, other drop 12 h ahead'},
+ B7:{l:1,r:8,k:'b',t:'Freeze tomorrow (20:00, D − 1)',d:'Lock tomorrow’s rides; remove skips and holidays'},
+ B8:{l:1,r:9,k:'b',t:'Assign (21:00, D − 1)',d:'Planned car + driver on that shift. Car down or driver absent → another car with room'},
+ D1:{l:2,r:9,k:'d',t:'Driver sees tomorrow’s rides',d:'Order, pickup times, gate notes. Confirms shift'},
+ B9:{l:1,r:10,k:'h',t:'Every ride has car + driver?',d:''},
+ A1:{l:3,r:10,k:'e',t:'No car or driver',d:'Admin alert at 22:00. T − 60: spare car (1 per 10). None → ride refunded in cash, rider told at once'},
+ B10:{l:1,r:11,k:'b',t:'Remind',d:'21:30 D − 1: pickup time, driver, plate. T − 15: live link'},
+ R5:{l:0,r:11,k:'r',t:'Rides tab',d:'Sees tomorrow’s pickup and driver. Nothing to do'},
+ N2:{l:3,r:11,k:'n',t:'Night rides (23:00–06:00)',d:'Night surcharge. Alert if off route > 1 km or stopped > 5 min. Driver waits till rider is inside'},
+ B11:{l:1,r:12,k:'h',t:'On track to reach pickup 5 min early?',d:'Checked at T − 30 by route ETA'},
+ A3:{l:3,r:12,k:'e',t:'Running behind',d:'Call driver, admin alert. Still off track at T − 15 → spare takes the ride'},
+ D2:{l:2,r:13,k:'d',t:'Start ride',d:'Location every 10 s. Rider sees live ETA'},
+ D3:{l:2,r:14,k:'d',t:'Arrive at pickup',d:'Free wait 5 min, masked call'},
+ R6:{l:0,r:14,k:'r',t:'Give start PIN',d:'Ride starts only with the PIN. SOS and trip share on'},
+ B12:{l:1,r:15,k:'h',t:'Start PIN within 5 min?',d:''},
+ A4:{l:3,r:15,k:'e',t:'No-show',d:'Ride used; evening ride still runs. 3 in 30 days → warning'},
+ D4:{l:2,r:16,k:'d',t:'Drive to office',d:'Rider onboard'},
+ B13:{l:1,r:16,k:'b',t:'Watch ETA (every 2 min)',d:'Projected arrival past arrive-by → rider told'},
+ A5:{l:3,r:16,k:'e',t:'Breakdown, accident, flat tyre',d:'Spare car to the spot. Rider not dropped by us → that ride refunded in cash'},
+ D5:{l:2,r:17,k:'d',t:'Drop + end PIN',d:'Rider gives end PIN; ride complete'},
+ B14:{l:1,r:17,k:'b',t:'Complete ride',d:'On-time recorded, receipt and history updated'},
+ R7:{l:0,r:18,k:'r',t:'Rate (1 in 5 rides)',d:'Evening leg runs the same steps from the office, pickup at leave-at'},
+ B15:{l:1,r:18,k:'h',t:'End of the plan period?',d:'Hybrid: every Sunday. Daily: last day of the term'},
+ E1:{l:2,r:18,k:'t',t:'Next working day',d:''},
+ B16:{l:1,r:19,k:'h',t:'Renewal paid?',d:'Daily: reminder 3 days before, AutoPay. Hybrid: Sunday night. Wallet used first'},
+ A6:{l:3,r:19,k:'e',t:'Payment fails or rider stops',d:'2 working days grace, then paused. Leftover value stays in wallet, never expires'},
+ B17:{l:1,r:20,k:'b',t:'Next term or week',d:'Same times; Hybrid gets the newly picked days'},
+ E:{l:0,r:20,k:'t',t:'Plan continues',d:''}
+};
+// edges: from, to, label, dashed
+var E=[
+ ['R1','B1','quote',0],['B1','X1','fails',1],['B1','B2','valid',0],['B2','R2','quote',0],['R2','R3','',0],
+ ['R3','B3','pay',0],['B3','X2','no',1],['B3','B5','yes',0],['B5','B6','placed',0],
+ ['B6','B7','D − 1',0],['B7','B8','21:00',0],['B8','D1','shift',0],['D1','B9','confirm',0],['B9','A1','no',1],
+ ['B9','B10','yes',0],['B10','R5','notify',0],['B10','B11','T − 30',0],['B11','A3','no',1],['B11','D2','yes',0],
+ ['D2','D3','',0],['D3','R6','arrived',0],['R6','B12','',0],['B12','A4','no',1],['B12','D4','yes',0],
+ ['D4','B13','GPS',0],['D4','A5','incident',1],['D4','D5','at office',0],['D5','B14','drop',0],
+ ['B14','R7','rate',0],['B14','B15','',0],['B15','E1','no',0],['B15','B16','yes',0],['B16','A6','no',1],
+ ['B16','B17','yes',0],['B17','E','done',0]
+];
+var phases=[
+ [0,2,'Set up','once'],[3,5,'Subscribe','pay the term'],[6,7,'Plan','cars + shifts'],[8,8,'Freeze','D − 1, 20:00'],
+ [9,10,'Assign','D − 1, 21:00'],[11,11,'Remind','D−1 · T−15'],[12,13,'Start','T − 30 min'],[14,15,'Pickup','at the door'],
+ [16,16,'Ride','to office'],[17,18,'Drop','at office'],[19,20,'Renew','end of term']
+];
+var H=TOP+21*PITCH+10;
+var svg=document.getElementById('g');
+svg.setAttribute('viewBox','0 0 '+W+' '+H);
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function wrap(s,max){if(!s)return[];var w=s.split(' '),L=[],c='';w.forEach(function(x){if((c+' '+x).trim().length>max){L.push(c);c=x}else c=(c+' '+x).trim()});if(c)L.push(c);return L}
+var defs=el('defs',{});
+['a','ae'].forEach(function(id){var m=el('marker',{id:id,viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'7',markerHeight:'7',orient:'auto-start-reverse'},defs);
+ el('path',{d:'M0,0L10,5L0,10z',fill:id==='a'?'var(--line)':'var(--exc-s)'},m)});
+// repeating-block bracket (Freeze → Drop)
+phases.forEach(function(p,i){
+  var y0=TOP+p[0]*PITCH,h=(p[1]-p[0]+1)*PITCH;
+  if(i%2===0)el('rect',{x:0,y:y0,width:W,height:h,fill:'var(--band)',opacity:'.55'});
+  var t=el('text',{x:14,y:y0+h/2-2,class:'phase-t'});t.textContent=p[2];
+  var s=el('text',{x:14,y:y0+h/2+14,class:'phase'});s.textContent=p[3];
+});
+var ry0=TOP+8*PITCH+8,ry1=TOP+19*PITCH-8;
+el('line',{x1:126,x2:126,y1:ry0,y2:ry1,stroke:'var(--back-s)','stroke-width':2});
+el('line',{x1:120,x2:126,y1:ry0,y2:ry0,stroke:'var(--back-s)','stroke-width':2});
+el('line',{x1:120,x2:126,y1:ry1,y2:ry1,stroke:'var(--back-s)','stroke-width':2});
+var rt=el('text',{x:118,y:(ry0+ry1)/2,'text-anchor':'middle',class:'phase',transform:'rotate(-90 118 '+((ry0+ry1)/2)+')'});
+rt.setAttribute('style','fill:var(--back-s)');rt.textContent='repeats every working day, morning and evening';
+lanes.forEach(function(n,i){
+  var t=el('text',{x:lx(i),y:44,'text-anchor':'middle',class:'lane-h'});t.textContent=n;
+  if(i>0)el('line',{x1:LEFT+LW*i,x2:LEFT+LW*i,y1:62,y2:H-6,stroke:'var(--line)','stroke-width':1,'stroke-dasharray':'2 6',opacity:.5});
+});
+el('line',{x1:0,x2:W,y1:64,y2:64,stroke:'var(--line)','stroke-width':1,opacity:.6});
+var colors={r:['--rider-f','--rider-s'],b:['--back-f','--back-s'],d:['--drv-f','--drv-s'],e:['--exc-f','--exc-s'],h:['--back-f','--back-s'],n:['--bg','--note-s'],t:['--ink','--ink']};
+Object.keys(N).forEach(function(id){
+  var n=N[id];n.x=lx(n.l);n.y=ry(n.r);
+  var tl=wrap(n.t,n.k==='h'?30:36),dl=wrap(n.d,n.k==='h'?36:46);
+  var h=Math.max(n.k==='t'?40:50,16+tl.length*15+dl.length*14);
+  if(n.k==='h')h=Math.max(h+10,64);
+  n.h=h;n.top=n.y-h/2;n.bot=n.y+h/2;
+  var c=colors[n.k],f='var('+c[0]+')',s='var('+c[1]+')';
+  var g=el('g',{});
+  if(n.k==='h'){
+    var x=n.x,w=NW/2,hh=h/2,k=22;
+    el('polygon',{points:[x-w,n.y,x-w+k,n.y-hh,x+w-k,n.y-hh,x+w,n.y,x+w-k,n.y+hh,x-w+k,n.y+hh].join(' '),fill:f,stroke:s,'stroke-width':1.6},g);
+  }else if(n.k==='t'){
+    el('rect',{x:n.x-90,y:n.top,width:180,height:h,rx:20,fill:f},g);
+  }else{
+    var a={x:n.x-NW/2,y:n.top,width:NW,height:h,rx:n.k==='r'?18:7,fill:f,stroke:s,'stroke-width':n.k==='n'?1.2:1.6};
+    if(n.k==='e'||n.k==='n')a['stroke-dasharray']=n.k==='e'?'5 4':'2 4';
+    el('rect',a,g);
+  }
+  var yy=n.top+(h-(tl.length*15+dl.length*14))/2+11;
+  tl.forEach(function(s2){var t=el('text',{x:n.x,y:yy,'text-anchor':'middle',class:'n-t'},g);if(n.k==='t')t.setAttribute('style','fill:var(--bg)');t.textContent=s2;yy+=15});
+  dl.forEach(function(s2){var t=el('text',{x:n.x,y:yy,'text-anchor':'middle',class:'n-d'},g);t.textContent=s2;yy+=14});
+});
+E.forEach(function(e){
+  var a=N[e[0]],b=N[e[1]],pts,lab;
+  var hw=function(n){return n.k==='t'?90:NW/2};
+  if(a.r===b.r){
+    var dir=a.l<b.l?1:-1;
+    pts=[[a.x+dir*hw(a),a.y],[b.x-dir*hw(b),b.y]];lab=[(pts[0][0]+pts[1][0])/2,a.y-5];
+    if(Math.abs(a.l-b.l)>1)lab=[b.x-dir*(hw(b)+34),a.y-5];
+  }else if(a.l===b.l){
+    pts=[[a.x,a.bot],[b.x,b.top]];lab=[a.x+6,(a.bot+b.top)/2+4];
+  }else{
+    var my=(a.bot+b.top)/2;
+    pts=[[a.x,a.bot],[a.x,my],[b.x,my],[b.x,b.top]];
+    lab=[(a.x+b.x)/2,my-5];
+    if(Math.abs(a.l-b.l)>1)lab=[b.x+(a.x<b.x?-60:60),my-5];
+  }
+  var d='M'+pts.map(function(p){return p[0]+','+p[1]}).join(' L');
+  el('path',{d:d,fill:'none',stroke:e[3]?'var(--exc-s)':'var(--line)','stroke-width':e[3]?1.5:1.7,'stroke-dasharray':e[3]?'5 4':'none','marker-end':'url(#'+(e[3]?'ae':'a')+')'});
+  if(e[2]){
+    var w=e[2].length*6.6+8;
+    if(a.l===b.l)lab=[a.x+6+w/2,lab[1]];
+    el('rect',{x:lab[0]-w/2,y:lab[1]-11,width:w,height:15,rx:3,fill:'var(--bg)'});
+    var t=el('text',{x:lab[0],y:lab[1],'text-anchor':'middle',class:'e-l'});t.textContent=e[2];
+    if(e[3])t.setAttribute('style','fill:var(--exc-s)');
+  }
+});
+})();
+</script>

@@ -1,0 +1,21 @@
+{
+  "name": "bloop-commute-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend for Bloop Commute: OTP auth, plans, rides, wallet, payments, support, ops desk.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/build-frontend.js && node src/server.js",
+    "dev": "node --watch src/server.js --migrate",
+    "migrate": "node src/db/migrate.js",
+    "db:reset": "node src/db/migrate.js --reset && node src/db/seed.js --dev",
+    "seed": "node src/db/seed.js",
+    "seed:dev": "node src/db/seed.js --dev",
+    "jobs": "node -e \"require('./src/jobs').runAll().then(r=>{console.log(r);return require('./src/db').closeDb()})\"",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "build:web": "node scripts/build-frontend.js"
+  },
+  "dependencies": {}
+}
