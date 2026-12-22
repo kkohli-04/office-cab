@@ -288,6 +288,7 @@ const SRV_ACTS = {
       const w = rs(r.payment.walletPaise), c = rs(r.payment.amountPaise);
       notify('Extra day added', `${fDay(date)}, ${legName(l).toLowerCase()} ride. ${w ? `${inr(w)} from wallet` : ''}${c ? `${w ? ', ' : ''}${inr(c)} charged to ${payName(S.pay)}` : ''}.`, false);
     }, 'Couldn\'t add this day'); },
+  doAmTime: () => closeSheet(), // not supported by the API yet: never change it only on screen
   doShift: v => shiftBy(v, 1), doEarly: v => shiftBy(v, -1),
   doCancelPlan: () => dayChange(async () => { const r = await srv('POST', '/subscriptions/current/cancel'); S.stack = []; S.screen = 'account';
     notify('Plan cancelled', `${inr(rs(r.creditedPaise))} added to your wallet for ${r.ridesCancelled} unused rides.`, false); }, 'Couldn\'t cancel the plan'),
@@ -340,7 +341,7 @@ const SRV_ACTS = {
 function shiftBy(v, sign) {
   const [d, m] = v.split('|'); const id = rideOf(d, 'pm'); if (!id) return closeSheet();
   return dayChange(async () => { const r = await srv('POST', `/rides/${id}/shift`, { minutes: sign * +m });
-    notify('Evening pickup moved', `${fDay(+d)}: pickup ${fTime(Date.parse(r.pickupAt))}. Same price.`, false); }, sign > 0 ? 'No car free later' : 'No car free earlier');
+    notify(+m ? 'Evening pickup moved' : 'Usual time is back', `${fDay(+d)}: pickup ${fTime(Date.parse(r.pickupAt))}. Same price.`, false); }, sign > 0 ? 'No car free later' : 'No car free earlier');
 }
 
 /* ---------- chat ---------- */
@@ -377,6 +378,9 @@ async function srvDownload(kind) {
 /* ---------- sheets: real share link, real calls, SOS ---------- */
 const _moreSheet = moreSheet;
 moreSheet = function (kind, v) {
+  /* The API can't move a single morning pickup yet, so don't offer times it won't honour. */
+  if (SRV.on && kind === 'amtime') return `<h3>Morning pickup, ${fDay(+v)}</h3><p>Changing the morning time for just one day isn't available yet. Your usual pickup stays. You can still skip this ride.</p>
+      <div class="btns"><button class="textbtn" data-act="closeSheet">Close</button></div>`;
   let h = _moreSheet(kind, v);
   if (!SRV.on || !h) return h;
   if (kind === 'share' && SRV.shareUrl) h = h.replace(/https:\/\/bloop\.app\/t\/[a-z0-9-]+/gi, SRV.shareUrl);
@@ -411,8 +415,7 @@ boot = function () {
     await new Promise(r => setTimeout(r, Math.max(0, 1200 - (Date.now() - t0))));
     S.stack = [];
     if (me && me.needsProfile) { S.form = { name: me.name || '', email: me.email || '', agree: false }; S.screen = 'setup'; }
-    else S.screen = me ? 'home' : SRV.token && !net() ? 'home' : 'welcome';
-    if (!S.me) S.screen = 'welcome';
+    else S.screen = me ? 'home' : SRV.token ? 'welcome' : 'intro';
     render(true);
   })();
 };
@@ -422,7 +425,7 @@ function startPolling() {
   SRV.poll = setInterval(async () => {
     if (!SRV.token || document.hidden || !net() || S.busy || S.submitting || !document.getElementById('modal').hidden) return;
     if (S.screen === 'chat') { const before = chatLog().length; await loadChat(); if (chatLog().length !== before && S.screen === 'chat') { render(); scrollChat(); } return; }
-    if (['home', 'trip', 'rides', 'account'].includes(S.screen)) {
+    if (['home', 'trip', 'week', 'rides', 'account'].includes(S.screen)) {
       const prev = S.trip && S.trip.stage + S.trip._id; await pullQuiet();
       const nowT = S.trip && S.trip.stage + S.trip._id;
       if (prev && nowT !== prev && S.trip) notify({ assigned: 'Driver assigned', onway: 'Driver on the way', arrived: 'Your ride is here', onboard: 'Ride started' }[S.trip.stage] || 'Ride updated', `${legName(S.trip.leg)} ride, ${fDay(S.trip.date)}.`);

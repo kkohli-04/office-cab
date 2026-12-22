@@ -1,17 +1,18 @@
 # Frontend ↔ backend
 
-The app's design is unchanged. `web/app.html` is the published design file, byte for byte. `npm run build:web` writes `public/index.html`, which is that file plus `web/server-link.js` placed before its last line (`boot();`).
+The app's design is unchanged. `web/app.html` is the published design file (version of 4 Dec 2026: Slate theme, intro screens, separate Rides tab), without the page wrapper the publisher adds. `npm run build:web` writes `public/index.html`, which is that file plus `web/server-link.js` placed before its last line (`boot();`).
 
 At start-up the page calls `GET /api/v1/health` on its own origin:
 
 * **Served by the API** → server mode. Every action below goes to the API, and the screens render what the API returns.
 * **Opened anywhere else** (e.g. the published prototype) → the original local prototype behaviour, unchanged.
 
-No screen, style or wording was redesigned. The server link only swaps where the data comes from. There are three small text substitutions, made where the prototype said something that would now be false:
+No screen, style or wording was redesigned. The server link only swaps where the data comes from. There are four small text substitutions, made where the prototype said something that would now be false:
 
 1. The call sheet's "Prototype: the call itself is simulated here" becomes "We're ringing your phone now".
 2. The share sheet shows the real link from the API, not a made-up `bloop.app` one.
 3. The OTP banner says it's a development code (only when the server exposes dev codes).
+4. The "Morning pickup" sheet says a one-day change isn't available yet. The prototype can move a single morning pickup, but `POST /rides/:id/shift` is evening only.
 
 ## Action → API
 
@@ -44,7 +45,7 @@ No screen, style or wording was redesigned. The server link only swaps where the
 | `share` | `POST /rides/:id/share` |
 | `doLogout` | `POST /auth/logout` |
 | `doDelete` | `DELETE /me` |
-| Live ride stages | polled every 15 s while Home, History or Account is open; the chat every 15 s while open |
+| Live ride stages | polled every 15 s while Home, Rides, History or Account is open; the chat every 15 s while open |
 
 Errors are shown with the app's existing patterns. Network failures show the offline line or offline bar ("No internet. … didn't go through"). Business-rule refusals show the notification banner with the server's message (for example "Morning rides can be skipped until 8 pm the day before.").
 

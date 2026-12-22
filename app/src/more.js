@@ -56,9 +56,62 @@ function goto(scr, stack = true) { if (stack) S.stack.push(S.screen); S.screen =
 /* ================= splash, welcome ================= */
 function vSplash() {
   return `<div class="view plain splash"><div class="sp-c">
-    <svg viewBox="0 0 240 90" width="220" aria-hidden="true"><path d="M20 70H220" stroke="#2A2926" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-      <g><animateTransform attributeName="transform" type="translate" values="10 62;198 62" dur="1.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .2 1"/><rect x="0" y="-7" width="26" height="14" rx="5" fill="var(--fg)"/><rect x="17" y="-5" width="5" height="10" rx="1.5" fill="#0B0B0A"/></g></svg>
+    <svg viewBox="0 0 240 90" width="220" aria-hidden="true"><path d="M20 70H220" stroke="var(--k2A2926)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <g><animateTransform attributeName="transform" type="translate" values="10 62;198 62" dur="1.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .2 1"/><rect x="0" y="-7" width="26" height="14" rx="5" fill="var(--fg)"/><rect x="17" y="-5" width="5" height="10" rx="1.5" fill="var(--bg)"/></g></svg>
     <h1 class="sp-w">bloop</h1><p class="sp-s">Your commute, booked for the month.</p></div></div>`;
+}
+
+/* ================= intro story (first open, before sign-in) ================= */
+const INTRO = [
+  ['Set your commute once', 'Home, office, days and time. One pass for the month.'],
+  ['Your cab comes to you', 'Same time every morning. No booking, no waiting.'],
+  ['No haggling. No chik-chik.', 'One fixed price. No surge, no cancellations.'],
+  ['Reach work relaxed', 'And back home in the evening. Every day.']
+];
+const person = (x, y, s = 1, c = 'var(--fg)') => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-54" r="8.5" fill="${c}"/><path d="M-11 -41Q0 -46 11 -41L13 -15H-13Z" fill="${c}"/><rect x="-10" y="-16" width="8" height="16" rx="3.5" fill="${c}"/><rect x="2" y="-16" width="8" height="16" rx="3.5" fill="${c}"/></g>`;
+function introScene(i) {
+  const road = `<path d="M0 270H390" stroke="var(--s3)" stroke-width="2"/>`;
+  const lane = (move) => `<path d="M-40 284H430" stroke="var(--s3)" stroke-width="2" stroke-dasharray="14 14">${move ? '<animate attributeName="stroke-dashoffset" from="0" to="56" dur=".6s" repeatCount="indefinite"/>' : ''}</path>`;
+  const car = (from, to, dur = '1.6s', begin = '0s') => `<g transform="translate(${to} 222)"><animateTransform attributeName="transform" type="translate" values="${from} 222;${to} 222" dur="${dur}" begin="${begin}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1"/>${nested('cab', 110, true)}</g>`;
+  if (i === 0) return `
+    ${person(120, 270, 1.35)}
+    <g><rect x="134" y="214" width="16" height="26" rx="3" fill="var(--s3)" stroke="var(--fg)" stroke-width="2"/><rect x="137" y="218" width="10" height="16" rx="1.5" fill="var(--fg)" opacity=".35"><animate attributeName="opacity" values=".15;.6;.15" dur="1.6s" repeatCount="indefinite"/></rect></g>
+    <g class="ip-card"><rect x="186" y="110" width="168" height="112" rx="16" fill="var(--s2)" stroke="var(--k34322E)"/>
+      <text x="202" y="136" fill="var(--muted)" font-size="10" font-weight="800" letter-spacing="1.6" font-family="Inter,sans-serif">BLOOP PASS</text>
+      <text x="202" y="160" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter,sans-serif">Home → Work</text>
+      ${['M', 'T', 'W', 'T', 'F'].map((d, k) => `<g transform="translate(${212 + k * 29} 192)"><circle r="11" fill="var(--s3)"/><circle r="11" fill="var(--fg)" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${.6 + k * .22}s" dur=".2s" fill="freeze"/></circle><text y="4" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="var(--bg)">${d}</text></g>`).join('')}
+    </g>
+    <g transform="translate(346 112)" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.9s" dur=".25s" fill="freeze"/><circle r="15" fill="var(--good)"/><path d="M-6 0l4 4 8-8" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    ${road}`;
+  if (i === 1) return `
+    <circle cx="300" cy="150" r="16" fill="var(--fg)" opacity=".9"><animate attributeName="cy" values="200;110" dur="2.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .3 1"/></circle>
+    ${houseG(26, 178, 1.45)}
+    ${person(140, 270, 1.15)}
+    ${car(-140, 190, '1.8s', '.3s')}
+    ${road}${lane(false)}`;
+  if (i === 2) return `
+    ${road}${lane(true)}
+    <g transform="translate(140 222)"><animateTransform attributeName="transform" type="translate" values="140 222;140 219;140 222" dur=".5s" repeatCount="indefinite"/>${nested('cab', 110, true)}</g>
+    ${[['₹ Same price', 52, 118, '.3s'], ['No surge', 214, 98, '.7s'], ['No cancellations', 120, 162, '1.1s']].map(([t, x, y, b]) => `<g transform="translate(${x} ${y})" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${b}" dur=".3s" fill="freeze"/><rect width="${t.length * 8.2 + 34}" height="32" rx="16" fill="var(--s2)"/><circle cx="16" cy="16" r="7" fill="var(--good)"/><path d="M13 16l2 2 4-4" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="21" fill="var(--fg)" font-size="13" font-weight="600" font-family="Inter,sans-serif">${t}</text></g>`).join('')}`;
+  return `
+    ${towerG(272, 150, 1.2, 'OFFICE')}
+    ${car(-140, 120, '1.6s', '0s')}
+    <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.7s" dur=".3s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" values="0 0;64 0" begin="1.9s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .3 1"/>${person(226, 270, 1.05)}</g></g>
+    ${road}${lane(false)}`;
+}
+function vIntro() {
+  const i = Math.min(S.introI || 0, INTRO.length - 1); const last = i === INTRO.length - 1;
+  return `<div class="view plain intro">
+    <div class="in-top"><button class="textbtn" data-act="introSkip" style="width:auto;padding:0 16px">Skip</button></div>
+    <div class="in-art"><svg viewBox="0 60 390 260" width="100%" height="100%" aria-hidden="true">${introScene(i)}</svg></div>
+    <div class="in-txt"><h2>${INTRO[i][0]}</h2><p>${INTRO[i][1]}</p></div>
+    <div class="foot"><div class="in-dots" role="tablist" aria-label="Intro">${INTRO.map((_, k) => `<button role="tab" aria-selected="${k === i}" aria-label="Step ${k + 1} of ${INTRO.length}" data-act="introGo" data-v="${k}"><i></i></button>`).join('')}</div>
+      <button class="cta" data-act="${last ? 'introSkip' : 'introNext'}">${last ? 'Get started' : 'Next'}</button></div></div>`;
+}
+function introTick() {
+  clearTimeout(window.__introT);
+  if (S.screen !== 'intro' || (S.introI || 0) >= INTRO.length - 1) return;
+  window.__introT = setTimeout(() => { if (S.screen === 'intro') { S.introI = (S.introI || 0) + 1; render(); } }, 4800);
 }
 function vWelcome() {
   return `<div class="view plain welc">
@@ -164,7 +217,7 @@ function vNotifs() {
   const sw = (k, t, sub) => `<button class="swrow" role="switch" aria-checked="${!!n[k]}" data-act="notif" data-v="${k}"><span class="tl">${t}<small>${sub}</small></span><span class="sw" aria-hidden="true"></span></button>`;
   return plain('Notifications', `
     <div class="qlab" style="margin-top:6px">Ride alerts</div>
-    ${[['Driver and car for tomorrow', 'By 9:30 pm the night before'], ['Driver on the way, car outside', 'With the start PIN'], ['Changes to a ride', 'Driver swapped, delays, cancellations'], ['Payments and renewals', 'Receipts and 3-day renewal reminder']].map(([t, s]) => `<div class="swrow"><span class="tl">${t}<small>${s}</small></span>${lock}</div>`).join('')}
+    ${[['Driver and car for tomorrow', 'By 9:30 pm the night before'], ['Driver on the way, car outside', 'With the start PIN'], ['Changes to a ride', 'Driver swapped, delays, cancellations'], ['Payments and renewals', 'Receipts and 3-day renewal reminder']].map(([t, s]) => `<div class="swrow lk"><span class="tl">${t}<small>${s}</small></span>${lock}</div>`).join('')}
     <p class="note-line">${ic.info(16)}<span>These can't be turned off: they're how you know a car is coming. If push is off, they come by SMS.</span></p>
     <div class="qlab">Optional</div>
     ${sw('remind', 'Evening reminder', 'Your pickup time, at 8 pm the day before')}

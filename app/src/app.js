@@ -78,35 +78,36 @@ function carSVG(body, w = 76, spin = false) {
     <ellipse cx="60" cy="46" rx="52" ry="3.5" fill="#000" opacity=".55"/>
     <path d="M8 36c0-6 4-8.5 12-9.5l13-2.5c6-7 14-11 26-11h15c10 0 17 4 24 11l8 1.5c6 1 9 4 9 9.5v3c0 2-1.5 3-3.5 3H11.5C9.5 41 8 40 8 38z" fill="${body}"/>
     <path d="M9 35.5h102.5v3.5c0 1.6-1.2 2.4-3 2.4H11.5C10 41.4 9 40.4 9 39z" fill="#000" opacity=".16"/>
-    <path d="M38 24c5-6 10-8 19-8v8z M61 16h11c8 0 13 3 18 8H61z" fill="#15171A"/>
+    <path d="M38 24c5-6 10-8 19-8v8z M61 16h11c8 0 13 3 18 8H61z" fill="var(--k15171A)"/>
     <path d="M59 16.5h1.6v7.5H59z" fill="${body}"/>
     <path d="M59.8 25.5v10.5M35 27.5h63" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>
-    <path d="M36 23.5h4.5v2.5H36z" fill="#15171A" opacity=".85"/>
-    <rect x="102" y="29" width="7" height="3" rx="1.5" fill="#FFFFFF" opacity=".75"/>
-    <g ${spin ? 'class="wheel"' : ''}><circle cx="31" cy="41" r="8.5" fill="#0E0E0E"/><circle cx="31" cy="41" r="5.6" fill="none" stroke="#3B3B3B" stroke-width="1.2"/><path d="M26 41h10M31 36v10" stroke="#3B3B3B" stroke-width="1"/><circle cx="31" cy="41" r="2.4" fill="#8A8A8A"/></g>
-    <g ${spin ? 'class="wheel"' : ''}><circle cx="91" cy="41" r="8.5" fill="#0E0E0E"/><circle cx="91" cy="41" r="5.6" fill="none" stroke="#3B3B3B" stroke-width="1.2"/><path d="M86 41h10M91 36v10" stroke="#3B3B3B" stroke-width="1"/><circle cx="91" cy="41" r="2.4" fill="#8A8A8A"/></g>
+    <path d="M36 23.5h4.5v2.5H36z" fill="var(--k15171A)" opacity=".85"/>
+    <rect x="102" y="29" width="7" height="3" rx="1.5" fill="var(--fg)" opacity=".75"/>
+    <g ${spin ? 'class="wheel"' : ''}><circle cx="31" cy="41" r="8.5" fill="var(--k0E0E0E)"/><circle cx="31" cy="41" r="5.6" fill="none" stroke="var(--k3B3B3B)" stroke-width="1.2"/><path d="M26 41h10M31 36v10" stroke="var(--k3B3B3B)" stroke-width="1"/><circle cx="31" cy="41" r="2.4" fill="var(--k8A8A8A)"/></g>
+    <g ${spin ? 'class="wheel"' : ''}><circle cx="91" cy="41" r="8.5" fill="var(--k0E0E0E)"/><circle cx="91" cy="41" r="5.6" fill="none" stroke="var(--k3B3B3B)" stroke-width="1.2"/><path d="M86 41h10M91 36v10" stroke="var(--k3B3B3B)" stroke-width="1"/><circle cx="91" cy="41" r="2.4" fill="var(--k8A8A8A)"/></g>
   </svg>`;
 }
 /* side-view e-auto, same drawing language as the car */
 function autoSVG(body, w = 76, spin = false) {
   return `<svg width="${w}" viewBox="0 0 120 52" aria-hidden="true">
     <ellipse cx="62" cy="46" rx="46" ry="3.5" fill="#000" opacity=".55"/>
-    <path d="M22 21c0-9 6-14 18-14h38c10 0 16 4 19 11l1.5 3z" fill="#15171A"/>
+    <path d="M22 21c0-9 6-14 18-14h38c10 0 16 4 19 11l1.5 3z" fill="var(--k15171A)"/>
     <path d="M18 21h82l8 11c1.4 2.2.4 5.5-2.6 5.5H18z" fill="${body}"/>
     <path d="M18 34h90v2c0 1.2-1 2-2.4 2H18z" fill="#000" opacity=".16"/>
-    <path d="M74 21h24l6.5 9.5H74z" fill="#15171A"/>
-    <rect x="26" y="23.5" width="30" height="9" rx="2" fill="#15171A" opacity=".85"/>
+    <path d="M74 21h24l6.5 9.5H74z" fill="var(--k15171A)"/>
+    <rect x="26" y="23.5" width="30" height="9" rx="2" fill="var(--k15171A)" opacity=".85"/>
     <path d="M64 21v16M18 27h50" stroke="#000" stroke-opacity=".14" stroke-width=".8"/>
-    <rect x="103" y="26" width="5" height="3" rx="1.5" fill="#FFFFFF" opacity=".75"/>
-    <g ${spin ? 'class="wheel"' : ''}><circle cx="34" cy="41" r="7.5" fill="#0E0E0E"/><circle cx="34" cy="41" r="4.8" fill="none" stroke="#3B3B3B" stroke-width="1.2"/><path d="M29.5 41h9M34 36.5v9" stroke="#3B3B3B" stroke-width="1"/><circle cx="34" cy="41" r="2.1" fill="#8A8A8A"/></g>
-    <g ${spin ? 'class="wheel"' : ''}><circle cx="94" cy="41" r="7.5" fill="#0E0E0E"/><circle cx="94" cy="41" r="4.8" fill="none" stroke="#3B3B3B" stroke-width="1.2"/><path d="M89.5 41h9M94 36.5v9" stroke="#3B3B3B" stroke-width="1"/><circle cx="94" cy="41" r="2.1" fill="#8A8A8A"/></g>
+    <rect x="103" y="26" width="5" height="3" rx="1.5" fill="var(--fg)" opacity=".75"/>
+    <g ${spin ? 'class="wheel"' : ''}><circle cx="34" cy="41" r="7.5" fill="var(--k0E0E0E)"/><circle cx="34" cy="41" r="4.8" fill="none" stroke="var(--k3B3B3B)" stroke-width="1.2"/><path d="M29.5 41h9M34 36.5v9" stroke="var(--k3B3B3B)" stroke-width="1"/><circle cx="34" cy="41" r="2.1" fill="var(--k8A8A8A)"/></g>
+    <g ${spin ? 'class="wheel"' : ''}><circle cx="94" cy="41" r="7.5" fill="var(--k0E0E0E)"/><circle cx="94" cy="41" r="4.8" fill="none" stroke="var(--k3B3B3B)" stroke-width="1.2"/><path d="M89.5 41h9M94 36.5v9" stroke="var(--k3B3B3B)" stroke-width="1"/><circle cx="94" cy="41" r="2.1" fill="var(--k8A8A8A)"/></g>
   </svg>`;
 }
 const vehSVG = (mode, body, w, spin) => mode === 'auto' ? autoSVG(body, w, spin) : carSVG(body, w, spin);
 const inner = svg => svg.replace(/^<svg[^>]*>|<\/svg>$/g, '');
-const nested = (mode, w, spin) => `<svg width="${w}" height="${(w * 52 / 120).toFixed(1)}" viewBox="0 0 120 52" overflow="visible">${inner(vehSVG(mode, '#F4F1EA', w, spin))}</svg>`;
+const nested = (mode, w, spin) => `<svg width="${w}" height="${(w * 52 / 120).toFixed(1)}" viewBox="0 0 120 52" overflow="visible">${inner(vehSVG(mode, 'var(--fg)', w, spin))}</svg>`;
 const tabbarHTML = on => `<nav class="tabbar" aria-label="Main">
   <button data-act="tab" data-v="ride" ${on === 'ride' ? 'aria-current="page"' : ''}>${I('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>', 22)}Home</button>
+  <button data-act="tab" data-v="week" ${on === 'week' ? 'aria-current="page"' : ''}>${I('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>', 22)}Rides</button>
   <button data-act="tab" data-v="rides" ${on === 'rides' ? 'aria-current="page"' : ''}>${I('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', 22)}History</button>
   <button data-act="tab" data-v="account" ${on === 'account' ? 'aria-current="page"' : ''}>${I('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>', 22)}Account</button></nav>`;
 
@@ -282,20 +283,20 @@ function mapSVG(from, to, o = {}) {
     <path class="m-route" d="${route}" pathLength="1" style="stroke-width:${4.5 * k}"/>
     <circle class="m-white" cx="${a[0]}" cy="${a[1]}" r="${8 * k}"/><circle class="m-black" cx="${a[0]}" cy="${a[1]}" r="${3.2 * k}"/>
     <rect class="m-white" x="${b[0] - 8 * k}" y="${b[1] - 8 * k}" width="${16 * k}" height="${16 * k}"/><rect class="m-black" x="${b[0] - 3 * k}" y="${b[1] - 3 * k}" width="${6 * k}" height="${6 * k}"/>
-    ${o.car ? `<g transform="translate(${cp[0]},${cp[1]}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI + 90}) scale(${k})"><rect x="-6" y="-11" width="12" height="22" rx="4" fill="#fff"/><rect x="-4.5" y="-6" width="9" height="5" rx="1.5" fill="#000"/></g>` : ''}
+    ${o.car ? `<g transform="translate(${cp[0]},${cp[1]}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI + 90}) scale(${k})"><rect x="-6" y="-11" width="12" height="22" rx="4" fill="var(--fg)"/><rect x="-4.5" y="-6" width="9" height="5" rx="1.5" fill="var(--ink)"/></g>` : ''}
     ${o.pickupLabel ? callout(a[0], a[1], o.pickupLabel, a[0] <= b[0] ? 'l' : 'r') : ''}
     ${o.destLabel ? callout(b[0], b[1], o.destLabel, b[1] <= a[1] ? 't' : 'b') : ''}
   </svg>`;
 }
 
 /* ================= scenes (the motion, re-drawn for a commute) ================= */
-const houseG = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="#1F1E1C"><rect x="6" y="24" width="52" height="38" rx="2"/><path d="M0 28L32 2L64 28Z"/></g><rect x="26" y="40" width="12" height="22" fill="#2C2B28"/><rect class="hwin" x="12" y="32" width="9" height="8" rx="1" fill="#33312D"/><rect class="hwin" x="43" y="32" width="9" height="8" rx="1" fill="#33312D"/></g>`;
-const towerG = (x, y, s = 1, label = 'OFFICE') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="0" width="70" height="96" rx="2" fill="#1F1E1C"/><rect x="18" y="-12" width="34" height="12" rx="2" fill="#1F1E1C"/>
-  <g fill="#33312D">${Array.from({ length: 6 }, (_, r) => Array.from({ length: 4 }, (_, c) => `<rect class="${(r * 4 + c) % 3 ? '' : 'twin'}" x="${8 + c * 15}" y="${10 + r * 12}" width="9" height="7" rx="1"/>`).join('')).join('')}</g>
-  <rect x="26" y="80" width="18" height="16" fill="#2C2B28"/><text x="35" y="-17" fill="#5B5852" font-size="8.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" font-family="Inter,sans-serif">${label}</text></g>`;
+const houseG = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><g fill="var(--s2)"><rect x="6" y="24" width="52" height="38" rx="2"/><path d="M0 28L32 2L64 28Z"/></g><rect x="26" y="40" width="12" height="22" fill="var(--s3)"/><rect class="hwin" x="12" y="32" width="9" height="8" rx="1" fill="var(--k33312D)"/><rect class="hwin" x="43" y="32" width="9" height="8" rx="1" fill="var(--k33312D)"/></g>`;
+const towerG = (x, y, s = 1, label = 'OFFICE') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="0" y="0" width="70" height="96" rx="2" fill="var(--s2)"/><rect x="18" y="-12" width="34" height="12" rx="2" fill="var(--s2)"/>
+  <g fill="var(--k33312D)">${Array.from({ length: 6 }, (_, r) => Array.from({ length: 4 }, (_, c) => `<rect class="${(r * 4 + c) % 3 ? '' : 'twin'}" x="${8 + c * 15}" y="${10 + r * 12}" width="9" height="7" rx="1"/>`).join('')).join('')}</g>
+  <rect x="26" y="80" width="18" height="16" fill="var(--s3)"/><text x="35" y="-17" fill="var(--k5B5852)" font-size="8.5" font-weight="700" letter-spacing="1.8" text-anchor="middle" font-family="Inter,sans-serif">${label}</text></g>`;
 
 /* Home hero: car drives home → office by day, office → home by night, every workday */
-function heroSVG() {
+function heroSVG(generic) {
   const t = S.sub ? S.sub : null;
   const am = t ? fMin(amPick(t.km, t.arrive)) : '8:05 am', pm = t ? fMin(t.leave) : '6:30 pm';
   const mode = t ? t.mode : 'cab';
@@ -306,15 +307,15 @@ function heroSVG() {
       <circle r="9" fill="var(--fg)"><animate attributeName="opacity" values="0;.95;.95;0;0" keyTimes="0;.06;.44;.5;1" dur="${dur}" repeatCount="indefinite"/></circle></g>
     <g><animateMotion dur="${dur}" repeatCount="indefinite" keyPoints=".5;.5;1;1" keyTimes="0;.5;.95;1" calcMode="linear"><mpath href="#sky"/></animateMotion>
       <path d="M4 -8A9 9 0 1 0 4 8A7 7 0 1 1 4 -8Z" fill="var(--fg)" transform="rotate(-25)"><animate attributeName="opacity" values="0;0;.9;.9;0;0" keyTimes="0;.5;.56;.9;.95;1" dur="${dur}" repeatCount="indefinite"/></path></g>
-    <text x="195" y="228" fill="var(--muted)" font-size="11" font-weight="600" letter-spacing="1.2" text-anchor="middle" font-family="Inter,sans-serif">MORNING PICKUP ${am.toUpperCase()}<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.5;.97;1" dur="${dur}" repeatCount="indefinite"/></text>
-    <text x="195" y="228" fill="var(--muted)" font-size="11" font-weight="600" letter-spacing="1.2" text-anchor="middle" font-family="Inter,sans-serif" opacity="0">EVENING PICKUP ${pm.toUpperCase()}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.54;.95;1" dur="${dur}" repeatCount="indefinite"/></text>
+    <text x="195" y="228" fill="var(--muted)" font-size="11" font-weight="600" letter-spacing="1.2" text-anchor="middle" font-family="Inter,sans-serif">${generic ? 'MORNING · TO WORK' : `MORNING PICKUP ${am.toUpperCase()}`}<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.5;.97;1" dur="${dur}" repeatCount="indefinite"/></text>
+    <text x="195" y="228" fill="var(--muted)" font-size="11" font-weight="600" letter-spacing="1.2" text-anchor="middle" font-family="Inter,sans-serif" opacity="0">${generic ? 'EVENING · BACK HOME' : `EVENING PICKUP ${pm.toUpperCase()}`}<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.54;.95;1" dur="${dur}" repeatCount="indefinite"/></text>
     <path d="M0 200H400" stroke="var(--s3)" stroke-width="1.5"/>
     <path d="M10 210H380" stroke="var(--s3)" stroke-width="1.5" stroke-dasharray="10 12"/>
     ${houseG(18, 138)}
     ${towerG(298, 104)}
-    <g fill="#F4F1EA" opacity="0"><animate attributeName="opacity" values="0;0;.55;.55;0" keyTimes="0;.5;.56;.93;1" dur="${dur}" repeatCount="indefinite"/>
+    <g fill="var(--fg)" opacity="0"><animate attributeName="opacity" values="0;0;.55;.55;0" keyTimes="0;.5;.56;.93;1" dur="${dur}" repeatCount="indefinite"/>
       <rect x="30" y="170" width="9" height="8" rx="1"/><rect x="61" y="170" width="9" height="8" rx="1"/></g>
-    <g fill="#F4F1EA" opacity=".5"><animate attributeName="opacity" values=".08;.5;.5;.08;.08" keyTimes="0;.36;.5;.6;1" dur="${dur}" repeatCount="indefinite"/>
+    <g fill="var(--fg)" opacity=".5"><animate attributeName="opacity" values=".08;.5;.5;.08;.08" keyTimes="0;.36;.5;.6;1" dur="${dur}" repeatCount="indefinite"/>
       ${[[306, 114], [336, 114], [321, 126], [351, 138], [306, 150], [336, 162], [321, 174]].map(([x, y]) => `<rect x="${x}" y="${y}" width="9" height="7" rx="1"/>`).join('')}</g>
     <g><animateTransform attributeName="transform" type="translate" values="78 168; 214 168; 214 168" keyTimes="0;.38;1" calcMode="spline" keySplines=".35 0 .25 1;0 0 1 1" dur="${dur}" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.42;.45;1" dur="${dur}" repeatCount="indefinite"/>${nested(mode, 76, true)}</g>
@@ -328,14 +329,14 @@ function commuteArc(pickLabel, endLabel, pickT, endT, label) {
   const H = 168, py = 122, ay = 96;
   const d = `M44 ${py} Q 179 -2 314 ${ay}`;
   return `<svg viewBox="0 0 358 ${H}" role="img" aria-label="${label}: pickup ${pickT}, ${endLabel} ${endT}">
-    <defs><pattern id="arcdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#2A2926"/></pattern></defs>
+    <defs><pattern id="arcdots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="var(--k2A2926)"/></pattern></defs>
     <rect width="358" height="${H}" fill="url(#arcdots)"/>
     <text x="18" y="26" fill="var(--muted)" font-size="11" font-weight="600" letter-spacing="1.1" font-family="Inter,sans-serif">${label.toUpperCase()}</text>
     <path id="arcpath" d="${d}" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="2 7" stroke-linecap="round"/>
     <path d="${d}" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;.8;1" dur="7s" repeatCount="indefinite"/></path>
-    <g><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#arcpath"/></animateMotion><rect x="-8" y="-5" width="16" height="10" rx="3.5" fill="var(--fg)"/><rect x="2" y="-3.5" width="3.5" height="7" rx="1" fill="#000"/></g>
-    <circle cx="44" cy="${py}" r="6.5" fill="var(--fg)"/><circle cx="44" cy="${py}" r="2.4" fill="#000"/>
-    <rect x="307" y="${ay - 7}" width="14" height="14" fill="var(--fg)"/><rect x="311.5" y="${ay - 2.5}" width="5" height="5" fill="#000"/>
+    <g><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear"><mpath href="#arcpath"/></animateMotion><rect x="-8" y="-5" width="16" height="10" rx="3.5" fill="var(--fg)"/><rect x="2" y="-3.5" width="3.5" height="7" rx="1" fill="var(--ink)"/></g>
+    <circle cx="44" cy="${py}" r="6.5" fill="var(--fg)"/><circle cx="44" cy="${py}" r="2.4" fill="var(--ink)"/>
+    <rect x="307" y="${ay - 7}" width="14" height="14" fill="var(--fg)"/><rect x="311.5" y="${ay - 2.5}" width="5" height="5" fill="var(--ink)"/>
     <g font-family="Inter,sans-serif" text-anchor="middle">
       <text x="44" y="${py + 25}" fill="var(--fg)" font-size="14" font-weight="700">${pickT}</text><text x="44" y="${py + 40}" fill="var(--muted)" font-size="11">${pickLabel}</text>
       <text x="314" y="${ay + 25}" fill="var(--fg)" font-size="14" font-weight="700">${endT}</text><text x="314" y="${ay + 40}" fill="var(--muted)" font-size="11">${endLabel}</text>
@@ -344,22 +345,22 @@ function commuteArc(pickLabel, endLabel, pickT, endT, label) {
 
 
 /* step 1: isometric block — pins bob over your house and your tower, a car runs the road */
-function isoBlock(x, y, w, d, h, top = '#2C2B28', l = '#1F1E1C', r = '#171715') {
+function isoBlock(x, y, w, d, h, top = 'var(--s3)', l = 'var(--s2)', r = 'var(--k171715)') {
   const P = (a, b, c) => `${x + (a - b) * .866},${y + (a + b) * .5 - c}`;
   return `<polygon points="${P(0, 0, h)} ${P(w, 0, h)} ${P(w, d, h)} ${P(0, d, h)}" fill="${top}"/><polygon points="${P(0, d, h)} ${P(w, d, h)} ${P(w, d, 0)} ${P(0, d, 0)}" fill="${l}"/><polygon points="${P(w, 0, h)} ${P(w, d, h)} ${P(w, d, 0)} ${P(w, 0, 0)}" fill="${r}"/>`;
 }
 function isoScene() {
   const pin = inner => `<path d="M0 26 C-10 14 -13 8 -13 2 A13 13 0 0 1 13 2 C13 8 10 14 0 26Z" fill="var(--fg)"/>${inner}`;
   return `<svg viewBox="0 -24 350 234" aria-hidden="true">
-    <polygon points="175,40 330,129 175,218 20,129" fill="#121211"/>
-    <path id="isoroad" d="M84 150 L175 98 L262 148" fill="none" stroke="#2C2B28" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M84 150 L175 98 L262 148" fill="none" stroke="#45433E" stroke-width="1.2" stroke-dasharray="4 6"/>
+    <polygon points="175,40 330,129 175,218 20,129" fill="var(--k121211)"/>
+    <path id="isoroad" d="M84 150 L175 98 L262 148" fill="none" stroke="var(--s3)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M84 150 L175 98 L262 148" fill="none" stroke="var(--k45433E)" stroke-width="1.2" stroke-dasharray="4 6"/>
     ${isoBlock(120, 112, 18, 18, 12)}${isoBlock(208, 166, 16, 16, 18)}${isoBlock(150, 150, 14, 14, 10)}
-    ${isoBlock(60, 118, 30, 26, 22, '#3A3833', '#2A2926', '#201F1D')}
-    ${isoBlock(250, 74, 26, 26, 74, '#3A3833', '#2A2926', '#201F1D')}
+    ${isoBlock(60, 118, 30, 26, 22, 'var(--k3A3833)', 'var(--k2A2926)', 'var(--k201F1D)')}
+    ${isoBlock(250, 74, 26, 26, 74, 'var(--k3A3833)', 'var(--k2A2926)', 'var(--k201F1D)')}
     <g><animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1;0;0" keyTimes="0;.42;.5;.92;1" calcMode="spline" keySplines=".4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1" rotate="auto"><mpath href="#isoroad"/></animateMotion><rect x="-7" y="-4" width="14" height="8" rx="3" fill="var(--fg)"/></g>
-    <g class="bob"><g transform="translate(78 44)">${pin('<circle cx="0" cy="1" r="5" fill="#000"/>')}</g></g>
-    <g class="bob" style="animation-delay:.6s"><g transform="translate(262 0)">${pin('<rect x="-4" y="-3" width="8" height="8" fill="#000"/>')}</g></g>
+    <g class="bob"><g transform="translate(78 44)">${pin('<circle cx="0" cy="1" r="5" fill="var(--ink)"/>')}</g></g>
+    <g class="bob" style="animation-delay:.6s"><g transform="translate(262 0)">${pin('<rect x="-4" y="-3" width="8" height="8" fill="var(--ink)"/>')}</g></g>
   </svg>`;
 }
 
@@ -375,13 +376,13 @@ function weekRoad() {
     car = `<g><animateTransform attributeName="transform" type="translate" values="${vals.map(x => `${x} 104`).join(';')}" keyTimes="${kt.join(';')}" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines="${Array(vals.length - 1).fill('.4 0 .2 1').join(';')}"/><g transform="translate(-22 -6)">${nested(S.mode || 'cab', 44, true)}</g></g>`;
   } else car = `<g transform="translate(-30 98)">${nested(S.mode || 'cab', 44, false)}</g>`;
   return `<svg viewBox="0 0 350 150" role="group" aria-label="Office days">
-    <path d="M0 122H350" stroke="var(--s3)" stroke-width="18"/><path d="M0 122H350" stroke="#55524C" stroke-width="1.2" stroke-dasharray="7 8"/>
+    <path d="M0 122H350" stroke="var(--s3)" stroke-width="18"/><path d="M0 122H350" stroke="var(--k55524C)" stroke-width="1.2" stroke-dasharray="7 8"/>
     ${WEEK.map((d, i) => { const on = S.days.includes(d); const x = X(i);
       return `<g class="sign ${on ? 'up' : 'dn'}" data-act="day" data-v="${d}" style="--i:${i};transform-origin:${x}px 110px" role="button" aria-pressed="${on}" aria-label="${DOW[d]}">
         <rect x="${x - 26}" y="30" width="52" height="84" fill="transparent"/>
-        <rect x="${x - 1.5}" y="58" width="3" height="52" fill="${on ? '#8E887C' : '#3A3833'}"/>
-        <rect x="${x - 22}" y="36" width="44" height="26" rx="6" fill="${on ? 'var(--fg)' : '#1F1E1C'}" stroke="${on ? 'none' : '#3A3833'}"/>
-        <text x="${x}" y="54" fill="${on ? '#000' : 'var(--faint)'}" font-size="12" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">${DOW[d].toUpperCase()}</text></g>`; }).join('')}
+        <rect x="${x - 1.5}" y="58" width="3" height="52" fill="${on ? '#8E887C' : 'var(--k3A3833)'}"/>
+        <rect x="${x - 22}" y="36" width="44" height="26" rx="6" fill="${on ? 'var(--fg)' : 'var(--s2)'}" stroke="${on ? 'none' : 'var(--k3A3833)'}"/>
+        <text x="${x}" y="54" fill="${on ? 'var(--ink)' : 'var(--faint)'}" font-size="12" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">${DOW[d].toUpperCase()}</text></g>`; }).join('')}
     ${car}
   </svg>`;
 }
@@ -390,8 +391,8 @@ function weekRoad() {
 const handDeg = mins => [(Math.floor(norm(mins) / 60) % 12 + (norm(mins) % 60) / 60) * 30, (norm(mins) % 60) * 6];
 function clockFace(cx, cy, mins, id, label) {
   const [h, m] = handDeg(mins);
-  return `<g><circle cx="${cx}" cy="${cy}" r="30" fill="#0E0E0D" stroke="#3A3833" stroke-width="1.5"/>
-    ${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<line x1="${(cx + Math.sin(a) * 25).toFixed(1)}" y1="${(cy - Math.cos(a) * 25).toFixed(1)}" x2="${(cx + Math.sin(a) * 28).toFixed(1)}" y2="${(cy - Math.cos(a) * 28).toFixed(1)}" stroke="#55524C" stroke-width="${k % 3 ? 1 : 2}"/>`; }).join('')}
+  return `<g><circle cx="${cx}" cy="${cy}" r="30" fill="var(--k0E0E0D)" stroke="var(--k3A3833)" stroke-width="1.5"/>
+    ${Array.from({ length: 12 }, (_, k) => { const a = k * Math.PI / 6; return `<line x1="${(cx + Math.sin(a) * 25).toFixed(1)}" y1="${(cy - Math.cos(a) * 25).toFixed(1)}" x2="${(cx + Math.sin(a) * 28).toFixed(1)}" y2="${(cy - Math.cos(a) * 28).toFixed(1)}" stroke="var(--k55524C)" stroke-width="${k % 3 ? 1 : 2}"/>`; }).join('')}
     <line id="${id}h" data-deg="${h}" class="hand" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 15}" stroke="var(--fg)" stroke-width="3" stroke-linecap="round" style="transform-origin:${cx}px ${cy}px;transform:rotate(${h}deg)"/>
     <line id="${id}m" data-deg="${m}" class="hand" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 22}" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" style="transform-origin:${cx}px ${cy}px;transform:rotate(${m}deg)"/>
     <circle cx="${cx}" cy="${cy}" r="2.5" fill="var(--fg)"/>
@@ -457,17 +458,11 @@ function vHome() {
     const row = (k, icon, label, v, ph) => `<button class="np-in ${v ? 'set' : ''}" data-act="homeField" data-v="${k}"><span class="np-ic">${icon}</span><span class="np-l"><small>${label}</small><b>${v ? esc(v) : ph}</b></span>${v ? `<span class="np-ok">${ic.check(14)}</span>` : ic.chev(16)}</button>`;
     return `<div class="view plain">
     <div class="scroll" id="scroll" style="padding:12px 20px 110px">
-      <div class="lblx">Your commute pass</div>
-      <div class="npass"><span class="pt"><span>BLOOP PASS</span><span>MONTHLY</span></span>
-        <span class="pr"><span><small>Home</small>${slot(f && f.name, 'Add home')}</span><span class="np-sw">${ic.repeat(18)}</span><span style="text-align:right"><small>Work</small>${slot(w && w.name, 'Add work', 'r')}</span></span>
-        <span class="pd">${WEEK.map((d, i) => `<i class="${S.days.includes(d) ? 'on' : hasDays ? '' : 'gh'}" style="--i:${i}">${DOW[d][0]}</i>`).join('')}</span>
-        <span class="pt2"><span>${ic.sun(14)} ${S.am.length ? `<b class="num">${fMin(S.arrive)}</b>` : '<b class="np-dash">--:--</b>'}</span><span>${ic.moon(14)} ${S.pm.length ? `<b class="num">${fMin(S.leave)}</b>` : '<b class="np-dash">--:--</b>'}</span><span>${S.am.length + S.pm.length ? `<b class="num">${(S.am.length + S.pm.length) * 4} rides</b>` : '<b class="np-dash">— rides</b>'}</span></span>
-      </div>
+      <div class="nhero">${heroSVG(true)}</div>
       <div class="np-q"><small>${both ? (hasDays ? 'STEP 3 OF 3' : 'STEP 2 OF 3') : 'STEP 1 OF 3'}</small><h2>${both ? (hasDays ? 'Last, pick your plan.' : 'Now, your days and times.') : 'Where do you go every day?'}</h2></div>
       ${row('from', ic.home(18), 'Home', f && f.name, 'Add your home')}
       ${row('to', ic.tower(18), 'Work', w && w.name, 'Add your office')}
       <button class="cta" data-act="${both ? 'homeNext' : 'homeField'}" data-v="${both ? (hasDays ? 'plan' : 'days') : f ? 'to' : 'from'}" style="margin-top:18px">${both ? (hasDays ? 'Next: my plan' : 'Next: my days') : f ? 'Add my office' : 'Add my home'}</button>
-      <div class="factrow"><span>${ic.tag(15)} One price, no surge</span><span>${ic.clock(14)} Same pickup daily</span></div>
     </div>
     ${tabbarHTML('ride')}</div>`;
   }
@@ -478,7 +473,7 @@ function vHome() {
     <div class="scroll" id="scroll" style="padding:24px 20px 110px;text-align:center">
       <div class="out-t num">${fMin(tr.pick)}</div><h2 class="out-h">Your ${s.mode === 'auto' ? 'auto' : 'car'}<br>is outside.</h2>
       <div class="out-plate num">${dv.plate}</div><p class="out-s">${dv.car} · ${dv.name}</p>
-      <div class="out-ring"><svg viewBox="0 0 120 120" width="132"><circle cx="60" cy="60" r="52" fill="none" stroke="#2A2926" stroke-width="6"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--fg)" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="out-wait" transform="rotate(-90 60 60)"/></svg><div><b class="num">5 min</b><small>free wait, till ${fMin(tr.pick + CFG.freeWait)}</small></div></div>
+      <div class="out-ring"><svg viewBox="0 0 120 120" width="132"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--k2A2926)" stroke-width="6"/><circle cx="60" cy="60" r="52" fill="none" stroke="var(--fg)" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class="out-wait" transform="rotate(-90 60 60)"/></svg><div><b class="num">5 min</b><small>free wait, till ${fMin(tr.pick + CFG.freeWait)}</small></div></div>
       <div class="out-btns"><button class="cta" data-act="openTrip">I'm coming · Start PIN</button><button class="textbtn" data-act="call">Call ${dv.name}</button></div>
     </div>${tabbarHTML('ride')}</div>`;
   const liveWay = t && t.stage === 'onway' ? `<button class="way" data-act="openTrip"><div class="way-t"><span class="b-live"></span><small>ON THE WAY</small></div>
@@ -488,14 +483,31 @@ function vHome() {
   return `<div class="view">
     <div class="hstage"><div class="lbl">${s.type === 'hybrid' ? `Hybrid · ${s.minDays} days a week` : `${daysLabel(s.days)} · every week`}</div>${heroSVG()}</div>
     <div class="hsheet"><div class="grab"></div><div class="scroll" id="scroll">
-      ${liveWay}<div class="wkh"><div><small>${s.type === 'hybrid' ? 'Your week' : `Week ${weekNo(m0)} of ${planWeeksN(s)}`}</small><b class="num">${fDate(m0)} – ${fDate(m0 + 5 * DAY)}</b></div>
-        <span class="wkn"><button data-act="wk" data-v="-1" aria-label="Previous week" ${S.wkOff <= 0 ? 'disabled' : ''}>${ic.chevL(14)}</button><button data-act="wk" data-v="1" aria-label="Next week" ${S.wkOff >= maxWk() ? 'disabled' : ''}>${ic.chev(14)}</button></span></div>
-      ${t && S.wkOff === 0 && !liveWay ? `<button class="arc" data-act="go" data-v="trip" aria-label="Open your next ride" style="margin-top:12px">${commuteArc(t.leg === 'am' ? 'Pickup · Home' : 'Pickup · Work', t.leg === 'am' ? 'At work' : 'At home', shortM(tr.pick), shortM(tr.drop), `Next · ${relDay(t.date)} · ${tripChip(t)}`)}</button>` : ''}
-      ${s.type === 'hybrid' ? `<button class="pickcard" data-act="sheet" data-v="pickweek"><span><b>${S.pickNext ? `Next week: ${daysLabel(S.pickNext)}` : 'Pick next week\'s days'}</b><small>${S.pickNext ? 'Change until Sunday 11:59 pm' : `By Sunday 11:59 pm · or ${daysLabel(s.days)} repeat`}</small></span><span class="go">${S.pickNext ? 'Change' : 'Pick'}</span></button>` : ''}
-      <div class="wlist">${weekRows(m0)}</div>
+      ${liveWay}${t && !liveWay ? `<button class="arc" data-act="go" data-v="trip" aria-label="Open your next ride">${commuteArc(t.leg === 'am' ? 'Pickup · Home' : 'Pickup · Work', t.leg === 'am' ? 'At work' : 'At home', shortM(tr.pick), shortM(tr.drop), `Next · ${relDay(t.date)} · ${tripChip(t)}`)}</button>` : ''}
+      <button class="seeall" data-act="tab" data-v="week">All my rides ${ic.chev(14)}</button>
       <div class="planbar"><span>${ic.repeat(16)}<span><b>${planName(s.plan)} · ${modeName(s.mode)}</b><small class="num">${left} rides left · ${s.autopay ? 'renews' : 'ends'} ${fDate(s.end)}</small></span></span><button data-act="sheet" data-v="plan">Manage</button></div>
     </div></div>
     ${tabbarHTML('ride')}</div>`;
+}
+
+/* ----- Rides tab: the week, day by day ----- */
+function vWeek() {
+  const s = S.sub;
+  if (!s) return `<div class="view plain">
+    <div class="scroll" id="scroll" style="padding:12px 20px 110px">
+      <h1 class="title">My rides</h1>
+      <div class="empty" style="margin-top:28px"><b>No rides yet</b>Set up your commute once and your rides show up here.<div style="margin-top:14px"><button class="cta" data-act="startSetup">Set up my week</button></div></div>
+    </div>${tabbarHTML('week')}</div>`;
+  const m0 = shownWeekMon();
+  return `<div class="view plain">
+    <div class="scroll" id="scroll" style="padding:12px 16px 110px">
+      <h1 class="title" style="margin:6px 4px 14px">My rides</h1>
+      <div class="wkh"><div><small>${s.type === 'hybrid' ? 'Your week' : `Week ${weekNo(m0)} of ${planWeeksN(s)}`}</small><b class="num">${fDate(m0)} – ${fDate(m0 + 5 * DAY)}</b></div>
+        <span class="wkn"><button data-act="wk" data-v="-1" aria-label="Previous week" ${S.wkOff <= 0 ? 'disabled' : ''}>${ic.chevL(14)}</button><button data-act="wk" data-v="1" aria-label="Next week" ${S.wkOff >= maxWk() ? 'disabled' : ''}>${ic.chev(14)}</button></span></div>
+
+      ${s.type === 'hybrid' ? `<button class="pickcard" data-act="sheet" data-v="pickweek"><span><b>${S.pickNext ? `Next week: ${daysLabel(S.pickNext)}` : 'Pick next week\'s days'}</b><small>${S.pickNext ? 'Change until Sunday 11:59 pm' : `By Sunday 11:59 pm · or ${daysLabel(s.days)} repeat`}</small></span><span class="go">${S.pickNext ? 'Change' : 'Pick'}</span></button>` : ''}
+      <div class="wlist">${weekRows(m0)}</div>
+    </div>${tabbarHTML('week')}</div>`;
 }
 
 /* ----- route: home + office ----- */
@@ -507,12 +519,10 @@ function vRoute() {
     <div class="isoart">${isoScene()}</div>
     <h2 class="title" style="margin-top:4px">Where do you go<br>every day?</h2>
     <button class="fld" data-act="editField" data-v="from"><span class="fi">${ic.home(18)}</span><span><small>Home</small><b>${esc(placeLabel(S.from) === 'Home' ? S.from.name : placeLabel(S.from))}</b><em>${esc(S.from.addr)}</em></span><span class="fe">${I('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 15)}</span></button>
-    <button class="fld" data-act="editField" data-v="to"><span class="fi">${ic.work(18)}</span><span><small>Work</small><b>${esc(placeLabel(S.to) === 'Work' ? S.to.name : placeLabel(S.to))}</b><em>${esc(S.to.addr)}</em></span><span class="fe">${I('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 15)}</span></button>
-    <p class="note-line" style="justify-content:center">${ic.repeat(15)}<span>${kmBetween(S.from, S.to)} km · saved once, used for every ride</span></p>`,
+    <button class="fld" data-act="editField" data-v="to"><span class="fi">${ic.work(18)}</span><span><small>Work</small><b>${esc(placeLabel(S.to) === 'Work' ? S.to.name : placeLabel(S.to))}</b><em>${esc(S.to.addr)}</em></span><span class="fe">${I('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 15)}</span></button>`,
     `<button class="cta" data-act="next" data-v="route">${S.editing ? 'Save' : 'Next'}</button>`);
   return plain(stepT(1), `
     <h2 class="title">Where do you go every day?</h2>
-    <p class="sub">Saved once. You won't type it again.</p>
     <div class="plan" style="margin-top:14px">
       <div class="rail"><i class="c"></i><i class="l"></i><i class="q"></i></div>
       <label class="inp ${f === 'from' ? 'focus' : ''}"><span class="lbl2">HOME</span><input id="qf" type="text" placeholder="Where you live" autocomplete="off" value="${f === 'from' ? esc(S.q) : S.from ? esc(placeLabel(S.from)) : ''}" aria-label="Home address"></label>
@@ -549,7 +559,6 @@ function vDays() {
   const km = S.from && S.to ? kmBetween(S.from, S.to) : 7;
   return plain(stepT(2), `
     <h2 class="title">Your weekly rides</h2>
-    <p class="sub">${rides ? 'Tap a slot to change its time. Each day can be different.' : 'Tap a slot to set your time. Each day can be different.'}</p>
     <div class="board" role="group" aria-label="Rides by day">
       <div class="bh"><span>DAY</span><span>${ic.sun(12)} REACH WORK</span><span>${ic.moon(12)} LEAVE WORK</span></div>
       ${WEEK.map((d, i) => { const a = S.am.includes(d), p = S.pm.includes(d);
@@ -557,7 +566,7 @@ function vDays() {
           <button class="flap ${a ? 'on' : ''}" data-act="leg" data-v="${d}|am" aria-pressed="${a}" aria-label="${DOW[d]} to work${a ? ', reach by ' + fMin(arriveFor(d)) : ''}" style="--i:${i}">${a ? `<b class="num">${shortM(arriveFor(d))}<small>${fMin(arriveFor(d)).slice(-2)}</small></b>` : `<b class="add">+</b>`}</button>
           <button class="flap ${p ? 'on' : ''}" data-act="leg" data-v="${d}|pm" aria-pressed="${p}" aria-label="${DOW[d]} back home${p ? ', leave at ' + fMin(leaveFor(d)) : ''}" style="--i:${i + 6}">${p ? `<b class="num">${shortM(leaveFor(d))}<small>${fMin(leaveFor(d)).slice(-2)}</small></b>` : `<b class="add">+</b>`}</button></div>`; }).join('')}
     </div>
-    <div class="tot"><b>${S.am.length}</b> to work <i></i> <b>${S.pm.length}</b> back home <i></i> <b>${rides}</b> rides a week</div>
+    <div class="tot"><b>${rides}</b> rides a week</div>
     ${msg ? `<p class="err-line">${ic.alert(16)}<span>${msg}</span></p>` : ''}
     <div class="toggle" role="group" aria-label="Office pattern" style="margin-top:14px">
       <button data-act="type" data-v="daily" aria-pressed="${!hy}">Daily office</button>
@@ -565,8 +574,7 @@ function vDays() {
     </div>
     ${hy ? `<div class="qlab">Office days a week</div>
       <div class="toggle t3" role="group" aria-label="Office days a week">${[2, 3, 4].map(k => `<button data-act="minDays" data-v="${k}" aria-pressed="${S.minDays === k}">${k} days</button>`).join('')}</div>
-      <p class="note-line">${ic.cal(16)}<span>These are your usual days. Each Sunday you can pick others for the next week; if you don't, these repeat.</span></p>` : ''}
-    ${rides ? `<p class="note-line">${ic.clock(16)}<span>We work out each morning pickup from traffic, so you reach on time.</span></p>` : ''}`,
+      <p class="note-line">${ic.cal(16)}<span>Change days each Sunday, or these repeat.</span></p>` : ''}`,
     `<button class="cta" data-act="next" data-v="days" ${ok ? '' : 'disabled'}>${S.editing ? 'Save' : 'Next'}</button>`);
 }
 
@@ -581,14 +589,14 @@ function vTimes() {
   const custom = Object.keys(S.perDay).length;
   return plain(stepT(3), `
     <h2 class="title">${am ? 'When do you need to be at work?' : 'When do you leave work?'}</h2>
-    <p class="sub">${esc(placeLabel(S.from))} → ${esc(placeLabel(S.to))} · ${km} km. We set your pickup from traffic at that hour.</p>
+    <p class="sub">${esc(placeLabel(S.from))} → ${esc(placeLabel(S.to))} · ${km} km</p>
     <div class="clocks" aria-hidden="true">
       <svg viewBox="0 0 358 206" width="100%" height="100%">
         ${clockFace(64, 50, pick, 'k1', [fMin(pick), am ? 'PICKUP · HOME' : 'PICKUP · WORK'])}${clockFace(294, 50, end, 'k2', [fMin(end), am ? 'AT WORK' : 'AT HOME'])}
         <path d="M0 184H400" stroke="var(--s3)" stroke-width="1.5"/>
         ${am ? `${houseG(28, 136, .74)}${towerG(276, 118, .66, '')}` : `${towerG(30, 118, .66, '')}${houseG(282, 136, .74)}`}
       </svg>
-      <div class="carx" ${am ? '' : 'style="animation-direction:normal"'}>${vehSVG(S.mode, '#F4F1EA', 62, true)}</div>
+      <div class="carx" ${am ? '' : 'style="animation-direction:normal"'}>${vehSVG(S.mode, 'var(--fg)', 62, true)}</div>
     </div>
     ${am ? `<div class="lrh"><span>PICKUP</span><span></span><span>AT WORK BY</span><span></span></div>
     <div role="radiogroup" aria-label="Arrive at work by">
@@ -596,9 +604,8 @@ function vTimes() {
     </div>
     <p class="note-line">${ic.repeat(16)}<span>${custom ? `${custom} day${custom > 1 ? 's have' : ' has'} a different time. ` : ''}<button class="linkbtn" data-act="sheet" data-v="perday">${custom ? 'Change' : 'Different time on some days?'}</button></span></p>` : ''}
     ${pm ? `<div class="qlab">${am ? 'Leaving work at' : 'Pickup from work'}</div>
-    <div class="tchips" role="radiogroup" aria-label="Leave work at">${leaveOpts().map(m => `<button role="radio" data-act="leave" data-v="${m}" aria-pressed="${S.leave === m}">${fMin(m)}${isNightM(m) ? ' <small>NIGHT</small>' : ''}</button>`).join('')}</div>
-    <p class="note-line">${ic.moon(16)}<span>Working late one day? Push the evening pickup up to 60 min later, until 2 hours before.</span></p>` : ''}
-    <p class="note-line">${ic.clock(16)}<span>${S.shift ? 'Showing early and night shift times. Night rides (11 pm–6 am) cost 15% more.' : 'Early or night shift?'} <button class="linkbtn" data-act="shiftToggle">${S.shift ? 'Hide' : 'Show more times'}</button></span></p>`,
+    <div class="tchips" role="radiogroup" aria-label="Leave work at">${leaveOpts().map(m => `<button role="radio" data-act="leave" data-v="${m}" aria-pressed="${S.leave === m}">${fMin(m)}${isNightM(m) ? ' <small>NIGHT</small>' : ''}</button>`).join('')}</div>` : ''}
+    <p class="note-line">${ic.clock(16)}<span>${S.shift ? 'Night rides (11 pm–6 am) cost 15% more. ' : ''}<button class="linkbtn" data-act="shiftToggle">${S.shift ? 'Hide extra times' : 'Early or night shift?'}</button></span></p>`,
     `<button class="cta" data-act="next" data-v="times">${S.editing ? 'Save' : 'Next'}</button>`);
 }
 function updClocks(prevPick, prevEnd) {
@@ -627,19 +634,18 @@ function vRide() {
       </div>
       <div class="prods" role="radiogroup" aria-label="Ride options">
         <button class="prod" role="radio" aria-checked="${S.mode === 'cab'}" data-act="mode" data-v="cab" ${nc ? 'disabled' : ''}>
-          <span class="pimg">${carSVG('#F4F4F4')}</span>
-          <span class="pmain"><span class="pname">Private cab <small>${ic.user(13)} 4</small></span><span class="pline num">${nc ? `No cab free at ${fMin(q.pickAm)}` : am ? `${fMin(q.pickAm)} pickup` : `${fMin(S.leave)} pickup`}</span><span class="pdesc">AC sedan, the whole car</span></span>
+          <span class="pimg">${carSVG('var(--car)')}</span>
+          <span class="pmain"><span class="pname">Private cab <small>${ic.user(13)} 4</small></span><span class="pline num">${nc ? `No cab free at ${fMin(q.pickAm)}` : am ? `${fMin(q.pickAm)} pickup` : `${fMin(S.leave)} pickup`}</span></span>
           <span class="pprice num">${nc ? '<small class="na">Unavailable</small>' : `${inr(q.perRide)}<small class="na">per ride</small>`}</span>
         </button>
         <button class="prod" role="radio" aria-checked="${S.mode === 'auto'}" data-act="mode" data-v="auto">
-          <span class="pimg">${autoSVG('#D9DCE0')}</span>
-          <span class="pmain"><span class="pname">Private auto <small>${ic.user(13)} 3</small></span><span class="pline num">${am ? `${fMin(amPick(qa.km, S.arrive))} pickup` : `${fMin(S.leave)} pickup`}</span><span class="pdesc">E-auto, just for you</span></span>
+          <span class="pimg">${autoSVG('var(--car-auto)')}</span>
+          <span class="pmain"><span class="pname">Private auto <small>${ic.user(13)} 3</small></span><span class="pline num">${am ? `${fMin(amPick(qa.km, S.arrive))} pickup` : `${fMin(S.leave)} pickup`}</span></span>
           <span class="pprice num">${inr(qa.perRide)}<small class="na">per ride</small></span>
         </button>
         ${nc ? `<p class="note-line" style="margin-top:6px">${ic.info(16)}<span>Cabs are full for a ${fMin(S.arrive)} arrival. Take an auto, or <button class="linkbtn" data-act="edit2" data-v="days">pick another time</button>.</span></p>` : ''}
         ${S.mode === 'auto' && longAuto ? `<p class="note-line" style="margin:2px 4px 4px">${ic.info(15)}<span>${q.km} km is a long auto ride, about ${hm(driveMin(q.km, S.arrive - 30))} in peak traffic. Open sides, no AC.</span></p>` : ''}
-      </div>
-      <p class="note-line" style="margin-top:4px">${ic.tag(16)}<span>Same price every ride, any day. No surge at 9 am or 6 pm${q.night ? ', night rides included' : ''} · <button class="linkbtn" data-act="sheet" data-v="price">How it's priced</button></span></p>`;
+      </div>`;
   }
   const pick = am ? q.pickAm : S.leave;
   const map = mapSVG(am ? S.from : S.to, am ? S.to : S.from, { vh: 330, pickupLabel: ready ? `Pickup ${fMin(pick)}` : null, destLabel: am ? `Work by ${fMin(S.arrive)}` : 'Home' });
@@ -659,11 +665,10 @@ function vPlan() {
   const qc = quote('cab'), qa = quote('auto'); const q = quote();
   const vcard = (m, qq) => { const off = m === 'cab' && nc;
     return `<button class="vcard" role="radio" aria-checked="${S.mode === m}" data-act="mode" data-v="${m}" ${off ? 'disabled' : ''}>
-      <span class="vimg">${m === 'cab' ? carSVG('#F4F1EA', 70) : autoSVG('#F4F1EA', 70)}</span><b>${m === 'cab' ? 'Cab' : 'Auto'}</b>
+      <span class="vimg">${m === 'cab' ? carSVG('var(--fg)', 70) : autoSVG('var(--fg)', 70)}</span><b>${m === 'cab' ? 'Cab' : 'Auto'}</b>
       <small>${m === 'cab' ? '4 seats · AC sedan' : '3 seats · e-auto'}</small><span class="vpr num">${off ? 'Full at this time' : `${inr(qq.perRide)} a ride`}</span></button>`; };
   return plain(stepT(3), `
     <h2 class="title">Pick your plan</h2>
-    <p class="sub num">${q.km} km · about ${hm(q.drive)} in ${isPeakM(S.arrive - 30) ? 'peak ' : ''}traffic · ${q.perWeek} rides a week</p>
     <div class="vsw" role="radiogroup" aria-label="Vehicle">${vcard('cab', qc)}${vcard('auto', qa)}</div>
     ${nc ? `<p class="note-line">${ic.info(16)}<span>Cabs are full for a ${fMin(S.arrive)} arrival. Take an auto, or <button class="linkbtn" data-act="edit2" data-v="days">pick another time</button>.</span></p>` : ''}
     ${S.mode === 'auto' && q.km > 12 ? `<p class="note-line">${ic.info(15)}<span>${q.km} km is a long auto ride, about ${hm(driveMin(q.km, S.arrive - 30))} in peak traffic. Open sides, no AC.</span></p>` : ''}
@@ -672,10 +677,8 @@ function vPlan() {
         <span><b>${hy ? 'Weekly' : planName(p)}${p === 'month' ? '<i class="badge">Popular</i>' : ''}</b><small class="num">${t.rides} rides · ${inr(t.per)} each</small></span>
         <span class="pl2r num"><b>${inr(t.total)}</b>${t.disc ? `<small class="sv">Save ${inr(t.gross - t.total)}</small>` : `<small>${hy ? 'every week' : 'no discount'}</small>`}</span></button>`; }).join('')}
     </div>
-    <p class="note-line">${ic.tag(16)}<span>Same price every ride. No surge at 9 am or 6 pm · <button class="linkbtn" data-act="sheet" data-v="price">How it's priced</button></span></p>
-    ${hy ? `<p class="note-line">${ic.cal(16)}<span>Hybrid plans go week to week, since you pick your days every Sunday.</span></p>` : ''}
     <button class="frow" data-act="sheet" data-v="start" ${starts.length ? '' : 'disabled'} aria-label="Change first ride date"><span class="frl">First ride</span><span class="frv">${S.start ? (relDay(S.start) === 'Tomorrow' ? `Tomorrow, ${fDay(S.start)}` : fDay(S.start)) : 'Pick a day'}</span><u>Change</u></button>
-    <button class="swrow" role="switch" aria-checked="${S.autopay}" data-act="autopay" style="margin-top:14px"><span class="tl">Renew automatically<small>${hy ? 'Charged Sunday night for the days you pick' : 'Reminder 3 days before. Turn off any time.'}</small></span><span class="sw" aria-hidden="true"></span></button>`,
+    <button class="swrow" role="switch" aria-checked="${S.autopay}" data-act="autopay" style="margin-top:14px"><span class="tl">Renew automatically<small>${hy ? 'Charged Sunday night' : 'Reminder 3 days before'}</small></span><span class="sw" aria-hidden="true"></span></button>`,
     `<button class="cta" data-act="next" data-v="plan" ${S.start && !(nc && S.mode === 'cab') ? '' : 'disabled'}>${S.editing ? 'Save' : 'Review'}</button>`);
 }
 
@@ -686,7 +689,7 @@ function vReview() {
   const useWallet = Math.min(S.wallet, t.total); const pay = t.total - useWallet;
   return plain('', `
     <h2 class="title">Your ${hy || S.plan === 'week' ? 'weekly' : 'monthly'} commute</h2>
-    <p class="sub num">${hy ? 'Runs week to week. You won\'t book again.' : `${fDate(S.start)} – ${fDate(S.start + t.weeks * 7 * DAY - DAY)}, ${t.rides} rides. You won't book again.`}</p>
+    <p class="sub num">${hy ? 'Week to week' : `${fDate(S.start)} – ${fDate(S.start + t.weeks * 7 * DAY - DAY)}`}</p>
     <div class="tk">
       <div class="tk-top">
         <button class="tkf" data-act="edit" data-v="${am ? 'days' : 'route'}" aria-label="Change pickup"><b class="num">${am ? fMin(q.pickAm) : esc(placeLabel(S.to))}</b><small>${am ? `Pickup · ${esc(placeLabel(S.from))}` : 'Pickup'}</small></button>
@@ -701,9 +704,7 @@ function vReview() {
       <div class="tk-tear"></div>
       <div class="tk-foot num"><span>${t.rides} rides · ${inr(t.per)} each${t.disc ? `<em>Save ${inr(t.gross - t.total)}</em>` : ''}</span><b>${inr(t.total)}</b></div>
     </div>
-    <p class="fine" style="text-align:center;margin-top:12px">Tap any detail to change it.</p>
-    ${useWallet ? `<p class="fine" style="text-align:center;margin-top:2px">${inr(useWallet)} from your wallet, ${inr(pay)} to pay.</p>` : ''}
-    <p class="fine" style="text-align:center;margin-top:2px">Driver and car details arrive by ${CFG.remindAt} the night before each ride.</p>`,
+    ${useWallet ? `<p class="fine" style="text-align:center;margin-top:2px">${inr(useWallet)} from your wallet, ${inr(pay)} to pay.</p>` : ''}`,
     `${S.payError ? `<div class="alert" role="alert">${ic.alert()}<span><b>Payment didn't go through.</b> You haven't been charged. Try again or change the payment method.</span></div>` : ''}
      <button class="payrow" data-act="sheet" data-v="pay"><span class="pi">${payIcon(S.pay)}</span><span class="sp">${payName(S.pay)}${S.autopay ? ' · AutoPay on' : ''}</span><span class="chev">${ic.chev()}</span></button>
      <button class="cta ${S.submitting ? 'busy' : ''}" data-act="book" ${S.submitting ? 'disabled' : ''}>${S.submitting ? '<span class="spin"></span>Setting up' : `Pay ${inr(pay)}`}</button>`);
@@ -714,17 +715,15 @@ function vDone() {
   const s = S.sub; const t = S.trip; const tt = tripTimes(t);
   const steps = [['Paid', 'Done'], ['Driver', `${CFG.remindAt}, ${fDate(t.date - DAY)}`], ['Pickup', `${shortM(tt.pick)}, ${fDate(t.date)}`], ['Every day', s.type === 'hybrid' ? 'Pick days Sun' : daysLabel(s.days)]];
   return `<div class="view plain"><div class="scroll" id="scroll">
-    <div class="doneh"><div class="mk">${ic.check(32)}</div><h2>Your ${s.type === 'hybrid' || s.plan === 'week' ? 'week is' : 'month is'} booked</h2><p class="sub num">${planName(s.plan)} · ${modeName(s.mode)} · ${s.id}</p></div>
+    <div class="doneh"><div class="mk">${ic.check(32)}</div><h2>Your ${s.type === 'hybrid' || s.plan === 'week' ? 'week is' : 'month is'} booked</h2><p class="sub num">${planName(s.plan)} · ${modeName(s.mode)}</p></div>
     <div class="dv">
       <div class="dv-r num"><span><b>${fMin(tt.pick)}</b><small>Pickup · ${relDay(t.date)}</small></span><span class="r"><b>${fMin(tt.drop)}</b><small>${t.leg === 'am' ? 'At work' : 'At home'}</small></span></div>
-      <div class="dv-road"><i></i><span class="dv-car">${vehSVG(s.mode, '#F4F1EA', 46)}</span><span class="dv-end">${t.leg === 'am' ? ic.tower(15) : ic.home(15)}</span></div>
+      <div class="dv-road"><i></i><span class="dv-car">${vehSVG(s.mode, 'var(--fg)', 46)}</span><span class="dv-end">${t.leg === 'am' ? ic.tower(15) : ic.home(15)}</span></div>
       <div class="dv-f num">${inr(s.paid)} paid · ${s.rides} rides · ${s.autopay ? 'renews automatically' : 'renew manually'}</div>
     </div>
     <ol class="dtrack" style="--n:${steps.length}">${steps.map(([a, b], i) => `<li class="${i === 0 ? 'done' : i === 1 ? 'now' : ''}" style="--i:${i}"><span class="nd">${i === 0 ? ic.check(11) : ''}</span><b>${a}</b><small class="num">${b}</small></li>`).join('')}</ol>
-    <div class="wkh" style="margin-top:26px"><div><small>${s.type === 'hybrid' ? 'Booked for you' : `${s.rides} rides booked`}</small><b class="num">${s.type === 'hybrid' ? `${fDate(s.start)} onwards` : `${fDate(s.start)} – ${fDate(s.end - DAY)}`}</b></div></div>
-    <div class="wlist">${firstDays(s, 5).map((d, i) => rowHTML(d, i)).join('')}</div>
-    <p class="fine" style="text-align:center;margin-top:10px">${s.type === 'hybrid' || s.plan === 'week' ? 'Your first rides.' : `Your first rides. The rest follow the same way until ${fDate(s.end - DAY)}.`} Skip a day by 8 pm the night before.</p>
-  </div><div class="foot"><button class="cta" data-act="tab" data-v="ride">See my rides</button></div></div>`;
+    <p class="fine" style="text-align:center;margin-top:22px">Skip a day by 8 pm the night before.</p>
+  </div><div class="foot"><button class="cta" data-act="tab" data-v="week">See my rides</button></div></div>`;
 }
 
 const firstDays = (s, n) => Object.keys(s.cal).map(Number).sort((a, b) => a - b).filter(d => d >= s.start && legList2(s).some(l => s.cal[d][l] !== 'off')).slice(0, n);
@@ -742,7 +741,7 @@ function buildCal(sub) {
 }
 function tripTimes(t) {
   const s = S.sub; const c = s.cal[t.date] || {};
-  const arrive = s.perDay[wdOf(t.date)] != null ? s.perDay[wdOf(t.date)] : s.arrive;
+  const arrive = c.amArrive != null ? c.amArrive : s.perDay[wdOf(t.date)] != null ? s.perDay[wdOf(t.date)] : s.arrive;
   if (t.leg === 'am') { const pick = amPick(s.km, arrive); return { pick, drop: arrive, from: s.from, to: s.to }; }
   const leave = (c.pmShift || 0) + subLeave(s, wdOf(t.date)) + (c.pmEarly ? -c.pmEarly : 0);
   return { pick: leave, drop: leave + driveMin(s.km, leave), from: s.to, to: s.from };
@@ -788,15 +787,14 @@ function vTrip() {
   const canSkip = !term && si < 2 && now() < skipCutoff(t.date, t.leg);
   return mapped(map, '', `
     <div class="status-h">${T[2] ? `<span class="pt">${T[2]}</span>` : ''}<h2>${['onway', 'arrived'].includes(t.stage) ? '<span class="pulse" aria-hidden="true"></span>' : ''}${T[0]}</h2><p>${T[1]}</p></div>
-    ${si >= 1 && !term ? `<div class="drv"><div class="who"><span class="ava">${dv.name[0]}</span><span class="rt">★ ${dv.rating}</span><span class="car">${vehSVG(s.mode, '#F4F1EA', 70)}</span></div>
+    ${si >= 1 && !term ? `<div class="drv"><div class="who"><span class="ava">${dv.name[0]}</span><span class="rt">★ ${dv.rating}</span><span class="car">${vehSVG(s.mode, 'var(--fg)', 70)}</span></div>
       <div><div style="text-align:right"><span class="plate"><i>IND</i>${dv.plate}</span></div><div class="cm">${dv.car}</div><div class="dn">${dv.name}</div></div></div>
       <div class="acts"><button class="msg" data-act="msg">Send a message</button><button class="call" data-act="call" aria-label="Call ${dv.name}">${ic.phone()}</button></div>` : ''}
     ${!term ? `<div class="pinrow"><div class="k"><b>${t.stage === 'onboard' ? 'End PIN' : 'Start PIN'}</b>${t.stage === 'onboard' ? 'Give it when you get out' : 'The ride starts only with this'}</div><div class="pin num">${(t.stage === 'onboard' ? t.endPin : t.pin).split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</div></div>` : ''}
     ${!term && si < 3 ? `<div class="qa">${!amLeg || s.legs === 'pm' ? `<button data-act="sheetDay" data-v="${t.date}">${ic.moon(15)} Change time</button>` : `<button data-act="sheetDay" data-v="${t.date}">${ic.cal(15)} Manage day</button>`}<button data-act="skipTrip" ${canSkip ? '' : 'disabled'}>${ic.skip(15)} ${canSkip ? 'Skip ride' : 'Skips closed'}</button></div>` : ''}
     ${!term ? `<div class="sect" style="margin-top:18px">This ride</div>
     <ol class="steps">${tl.map(([k, a, b]) => { const i = TSTAGES.indexOf(k); const cls = i <= si ? 'done' : (i === si + 1 || (k === 'arrived' && si === 2)) ? 'now' : 'up'; return `<li class="${cls}"><span class="nd">${cls === 'done' ? ic.check(12) : ''}</span><div><div class="tt">${a}</div><div class="ts num">${esc(b)}</div></div></li>`; }).join('')}</ol>` : ''}
-    <div class="rrow" style="border-top:1px solid var(--line)"><span style="color:var(--muted)">${ic.tag(18)}</span><div><div class="k">${planName(s.plan)} plan</div><div class="v num">${inr(s.perRide)} a ride · no surge</div></div><span></span></div>
-    <div class="rrow"><span style="color:var(--muted)">${ic.shield(18)}</span><div><div class="k">Safety</div><div class="v">SOS and trip sharing during the ride</div></div><span class="sfb"><button class="e" data-act="share">Share</button><button class="e" data-act="sos">SOS</button></span></div>`,
+    <div class="rrow" style="border-top:1px solid var(--line)"><span style="color:var(--muted)">${ic.shield(18)}</span><div><div class="k">Safety</div></div><span class="sfb"><button class="e" data-act="share">Share</button><button class="e" data-act="sos">SOS</button></span></div>`,
     term ? `<button class="cta" data-act="tab" data-v="ride">Back to my rides</button>` : '',
     '40%', S.stack.length ? 'back' : 'home');
 }
@@ -877,9 +875,9 @@ function vAccount() {
         <path id="actr" d="M30 176 C 120 172, 200 120, 330 110" fill="none"/>
         <path d="M30 176 C 120 172, 200 120, 330 110" fill="none" stroke="var(--fg)" stroke-opacity=".4" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 7"/>
         <path d="M30 176 C 120 172, 200 120, 330 110" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="3.2s" begin=".3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .6 1"/></path>
-        <circle cx="30" cy="176" r="6" fill="var(--fg)"/><circle cx="30" cy="176" r="2.2" fill="#000"/>
-        <rect x="324" y="104" width="12" height="12" fill="var(--fg)"/><rect x="328" y="108" width="4" height="4" fill="#000"/>
-        <g><animateMotion dur="3.2s" begin=".3s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".4 0 .6 1"><mpath href="#actr"/></animateMotion><rect x="-8" y="-5" width="16" height="10" rx="3.5" fill="var(--fg)"/><rect x="2" y="-3.5" width="3.5" height="7" rx="1" fill="#000"/></g>
+        <circle cx="30" cy="176" r="6" fill="var(--fg)"/><circle cx="30" cy="176" r="2.2" fill="var(--ink)"/>
+        <rect x="324" y="104" width="12" height="12" fill="var(--fg)"/><rect x="328" y="108" width="4" height="4" fill="var(--ink)"/>
+        <g><animateMotion dur="3.2s" begin=".3s" fill="freeze" rotate="auto" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".4 0 .6 1"><mpath href="#actr"/></animateMotion><rect x="-8" y="-5" width="16" height="10" rx="3.5" fill="var(--fg)"/><rect x="2" y="-3.5" width="3.5" height="7" rx="1" fill="var(--ink)"/></g>
       </svg>
     </div>
     <div class="tsheet asheet"><div class="grab"></div><div class="scroll" id="scroll">
@@ -891,8 +889,8 @@ function vAccount() {
     </div>
     <div class="alab">Money</div>
     <div class="agrp">
-      ${row('sheet', 'wallet', ic.wallet(20), 'Wallet', `${inr(S.wallet)} · never expires · used first`)}
-      ${row('sheet', 'pay', `<span class="pi">${payIcon(S.pay)}</span>`, payName(S.pay), 'For plans, renewals and extra days')}
+      ${row('sheet', 'wallet', ic.wallet(20), 'Wallet', inr(S.wallet))}
+      ${row('sheet', 'pay', `<span class="pi">${payIcon(S.pay)}</span>`, payName(S.pay), '')}
       ${row('acctGo', 'receipts', ic.tag(20), 'Payments and receipts', S.payments.length ? `${S.payments.length} payment${S.payments.length > 1 ? 's' : ''}` : 'None yet')}
     </div>
     <div class="alab">Places</div>
@@ -902,12 +900,12 @@ function vAccount() {
     <div class="alab">Safety</div>
     <div class="agrp">
       ${row('acct', 'emergency', ic.shield(20), 'Emergency contact', S.contact ? `${esc(S.contact.name)}${S.contact.rel ? ` · ${S.contact.rel}` : ''}` : 'Gets your live trip if you press SOS', S.contact ? ic.chev() : '<span class="aadd">Add</span>')}
-      ${row('acct', 'night', ic.moon(18), 'Night rides', 'Driver waits until you\'re inside · alerts if the car goes off route')}
+      ${row('acct', 'night', ic.moon(18), 'Night rides', '')}
     </div>
     <div class="agrp" style="margin-top:22px">
-      ${row('acct', 'help', I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>', 20), 'Help', 'Chat with us; call during a live ride')}
-      ${row('acctGo', 'notifs', I('<path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/>', 20), 'Notifications', 'Ride alerts always on')}
-      ${row('acctGo', 'data', I('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 20), 'Your data', 'Download or delete')}
+      ${row('acct', 'help', I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/>', 20), 'Help', '')}
+      ${row('acctGo', 'notifs', I('<path d="M6 8a6 6 0 1112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 004 0"/>', 20), 'Notifications', '')}
+      ${row('acctGo', 'data', I('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', 20), 'Your data', '')}
       ${row('acct', 'legal', I('<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>', 20), 'Privacy and terms', '')}
     </div>
     <button class="alog" data-act="acct" data-v="logout">Log out</button>
@@ -927,13 +925,11 @@ function openSheet(kind, v) {
     h = `<h3>${fDay(date)}</h3><p>${allOff ? (date >= s.start ? 'Not one of your office days.' : 'Before your plan starts.') : c.repeat && !S.pickNext ? 'Your usual days repeat unless you pick others by Sunday.' : 'Change this day. Other days stay as they are.'}</p>
       ${legs.map(l => { const st = c[l]; const live = st === 'ride' || st === 'extra'; const tt = tripTimes({ date, leg: l }); const cut = skipCutoff(date, l); const open = now() < cut; const pk = pickupMs(date, l);
         const extraOk = st === 'off' && date >= istMidnight(now()) && pk - CFG.extraNoticeH * HR > now();
-        return `<div class="dayleg"><div class="h"><b>${legName(l)}</b><small class="num">${st === 'off' ? '' : `${fMin(tt.pick)} pickup${l === 'pm' && (c.pmShift || c.pmEarly) ? ' · changed' : ''}`}</small></div>
+        return `<div class="dayleg"><div class="h"><b>${legName(l)}</b><span class="hr"><small class="num">${st === 'off' ? '' : `${fMin(tt.pick)} pickup${(l === 'pm' && (c.pmShift || c.pmEarly)) || (l === 'am' && c.amArrive != null) ? ' · changed' : ''}`}</small>${live && (l === 'pm' ? (pk - CFG.shiftCutoffH * HR > now() || pk > now() + CFG.earlyNoticeMin * MIN) : now() < skipCutoff(date, 'am')) ? `<button class="tedit" data-act="sheet2" data-v="${l}time|${date}" aria-label="Change ${l === 'am' ? 'morning' : 'evening'} pickup time">${I('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>', 15)}</button>` : ''}</span></div>
           <div class="st">${stTxt[st]}${live ? (open ? ` · skip until ${relDay(cut) === 'Today' ? '' : relDay(cut).toLowerCase() + ' '}${fTime(cut)}` : ' · skips closed') : ''}</div>
           <div class="row">
             ${live ? `<button data-act="askSkip" data-v="${date}|${l}" ${open ? '' : 'disabled'}>Skip</button>` : ''}
             ${st === 'skip' && open ? `<button data-act="undoSkip" data-v="${date}|${l}">Undo skip</button>` : ''}
-            ${live && l === 'pm' && pk - CFG.shiftCutoffH * HR > now() ? `<button data-act="sheet2" data-v="shift|${date}">Leave later</button>` : ''}
-            ${live && l === 'pm' && pk > now() + CFG.earlyNoticeMin * MIN ? `<button data-act="sheet2" data-v="early|${date}">Leave earlier</button>` : ''}
             ${live && pk - CFG.extraNoticeH * HR > now() ? `<button data-act="otherDrop" data-v="${date}|${l}">${l === 'am' ? 'Pick up elsewhere' : 'Drop elsewhere'}</button>` : ''}
             ${st === 'off' ? `<button data-act="doExtra" data-v="${date}|${l}" ${extraOk ? '' : 'disabled'}>${extraOk ? `Add · ${inr(s.perRide)}` : 'Too late to add'}</button>` : ''}
           </div></div>`; }).join('')}
@@ -943,6 +939,21 @@ function openSheet(kind, v) {
     const [date, leg] = v.split('|'); const rk = refundKind();
     h = `<h3>Skip ${legName(leg).toLowerCase()} ride?</h3><p>${fDay(+date)}. ${rk === 'cash' ? `${inr(s.perRide)} goes back to ${payName(S.pay)} in 3 to 5 working days. That's cash refund ${S.cashUsed + 1} of ${CFG.cashPerMonth} this month.` : `You've used this month's ${CFG.cashPerMonth} cash refunds, so ${inr(s.perRide)} goes to your wallet. It never expires and pays for your next renewal.`}</p>
       <div class="btns"><button class="cta" data-act="doSkip" data-v="${v}">Skip ride</button><button class="textbtn" data-act="closeSheet">Keep ride</button></div>`;
+  } else if (kind === 'amtime') {
+    const date = +v; const c = s.cal[date] || {};
+    const base = s.perDay[wdOf(date)] != null ? s.perDay[wdOf(date)] : s.arrive; const cur = c.amArrive != null ? c.amArrive : base;
+    const chip = a => `<button data-act="doAmTime" data-v="${date}|${a}" aria-pressed="${a === cur}">${fMin(amPick(s.km, a))}</button>`;
+    h = `<h3>Morning pickup, ${fDay(date)}</h3><p>Usual pickup ${fMin(amPick(s.km, base))}, at work by ${fMin(base)}. Only this day changes.</p>
+      <div class="tchips" style="margin:0 -16px">${[-60, -45, -30, -15, 0, 15, 30, 45, 60].map(d => chip(base + d)).join('')}</div>
+      <div class="btns"><button class="textbtn" data-act="closeSheet">Close</button></div>`;
+  } else if (kind === 'pmtime') {
+    const date = +v; const base = subLeave(s, wdOf(date)); const c = s.cal[date] || {};
+    const cur = base + (c.pmShift || 0) - (c.pmEarly || 0); const pk = pickupMs(date, 'pm');
+    const lateOk = pk - CFG.shiftCutoffH * HR > now(), earlyOk = pk > now() + CFG.earlyNoticeMin * MIN;
+    const chip = (m, act, val) => `<button data-act="${act}" data-v="${date}|${val}" aria-pressed="${m === cur}">${fMin(m)}</button>`;
+    h = `<h3>Evening pickup, ${fDay(date)}</h3><p>Usual time ${fMin(base)}. Only this day changes.</p>
+      <div class="tchips" style="margin:0 -16px">${earlyOk ? [120, 90, 60, 30].map(m => chip(base - m, 'doEarly', m)).join('') : ''}${chip(base, 'doShift', 0)}${lateOk ? [15, 30, 45, 60].map(m => chip(base + m, 'doShift', m)).join('') : ''}</div>
+      <div class="btns"><button class="textbtn" data-act="closeSheet">Close</button></div>`;
   } else if (kind === 'shift') {
     const date = +v; const base = subLeave(s, wdOf(date));
     h = `<h3>Leave later on ${fDay(date)}?</h3><p>Pick a later time. We'll confirm only if a car can make it. Change until 2 hours before.</p>
@@ -1141,9 +1152,62 @@ function goto(scr, stack = true) { if (stack) S.stack.push(S.screen); S.screen =
 /* ================= splash, welcome ================= */
 function vSplash() {
   return `<div class="view plain splash"><div class="sp-c">
-    <svg viewBox="0 0 240 90" width="220" aria-hidden="true"><path d="M20 70H220" stroke="#2A2926" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
-      <g><animateTransform attributeName="transform" type="translate" values="10 62;198 62" dur="1.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .2 1"/><rect x="0" y="-7" width="26" height="14" rx="5" fill="var(--fg)"/><rect x="17" y="-5" width="5" height="10" rx="1.5" fill="#0B0B0A"/></g></svg>
+    <svg viewBox="0 0 240 90" width="220" aria-hidden="true"><path d="M20 70H220" stroke="var(--k2A2926)" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <g><animateTransform attributeName="transform" type="translate" values="10 62;198 62" dur="1.3s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".5 0 .2 1"/><rect x="0" y="-7" width="26" height="14" rx="5" fill="var(--fg)"/><rect x="17" y="-5" width="5" height="10" rx="1.5" fill="var(--bg)"/></g></svg>
     <h1 class="sp-w">bloop</h1><p class="sp-s">Your commute, booked for the month.</p></div></div>`;
+}
+
+/* ================= intro story (first open, before sign-in) ================= */
+const INTRO = [
+  ['Set your commute once', 'Home, office, days and time. One pass for the month.'],
+  ['Your cab comes to you', 'Same time every morning. No booking, no waiting.'],
+  ['No haggling. No chik-chik.', 'One fixed price. No surge, no cancellations.'],
+  ['Reach work relaxed', 'And back home in the evening. Every day.']
+];
+const person = (x, y, s = 1, c = 'var(--fg)') => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-54" r="8.5" fill="${c}"/><path d="M-11 -41Q0 -46 11 -41L13 -15H-13Z" fill="${c}"/><rect x="-10" y="-16" width="8" height="16" rx="3.5" fill="${c}"/><rect x="2" y="-16" width="8" height="16" rx="3.5" fill="${c}"/></g>`;
+function introScene(i) {
+  const road = `<path d="M0 270H390" stroke="var(--s3)" stroke-width="2"/>`;
+  const lane = (move) => `<path d="M-40 284H430" stroke="var(--s3)" stroke-width="2" stroke-dasharray="14 14">${move ? '<animate attributeName="stroke-dashoffset" from="0" to="56" dur=".6s" repeatCount="indefinite"/>' : ''}</path>`;
+  const car = (from, to, dur = '1.6s', begin = '0s') => `<g transform="translate(${to} 222)"><animateTransform attributeName="transform" type="translate" values="${from} 222;${to} 222" dur="${dur}" begin="${begin}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1"/>${nested('cab', 110, true)}</g>`;
+  if (i === 0) return `
+    ${person(120, 270, 1.35)}
+    <g><rect x="134" y="214" width="16" height="26" rx="3" fill="var(--s3)" stroke="var(--fg)" stroke-width="2"/><rect x="137" y="218" width="10" height="16" rx="1.5" fill="var(--fg)" opacity=".35"><animate attributeName="opacity" values=".15;.6;.15" dur="1.6s" repeatCount="indefinite"/></rect></g>
+    <g class="ip-card"><rect x="186" y="110" width="168" height="112" rx="16" fill="var(--s2)" stroke="var(--k34322E)"/>
+      <text x="202" y="136" fill="var(--muted)" font-size="10" font-weight="800" letter-spacing="1.6" font-family="Inter,sans-serif">BLOOP PASS</text>
+      <text x="202" y="160" fill="var(--fg)" font-size="14" font-weight="700" font-family="Inter,sans-serif">Home → Work</text>
+      ${['M', 'T', 'W', 'T', 'F'].map((d, k) => `<g transform="translate(${212 + k * 29} 192)"><circle r="11" fill="var(--s3)"/><circle r="11" fill="var(--fg)" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${.6 + k * .22}s" dur=".2s" fill="freeze"/></circle><text y="4" text-anchor="middle" font-size="10" font-weight="700" font-family="Inter,sans-serif" fill="var(--bg)">${d}</text></g>`).join('')}
+    </g>
+    <g transform="translate(346 112)" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.9s" dur=".25s" fill="freeze"/><circle r="15" fill="var(--good)"/><path d="M-6 0l4 4 8-8" fill="none" stroke="var(--bg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    ${road}`;
+  if (i === 1) return `
+    <circle cx="300" cy="150" r="16" fill="var(--fg)" opacity=".9"><animate attributeName="cy" values="200;110" dur="2.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .3 1"/></circle>
+    ${houseG(26, 178, 1.45)}
+    ${person(140, 270, 1.15)}
+    ${car(-140, 190, '1.8s', '.3s')}
+    ${road}${lane(false)}`;
+  if (i === 2) return `
+    ${road}${lane(true)}
+    <g transform="translate(140 222)"><animateTransform attributeName="transform" type="translate" values="140 222;140 219;140 222" dur=".5s" repeatCount="indefinite"/>${nested('cab', 110, true)}</g>
+    ${[['₹ Same price', 52, 118, '.3s'], ['No surge', 214, 98, '.7s'], ['No cancellations', 120, 162, '1.1s']].map(([t, x, y, b]) => `<g transform="translate(${x} ${y})" opacity="0"><animate attributeName="opacity" from="0" to="1" begin="${b}" dur=".3s" fill="freeze"/><rect width="${t.length * 8.2 + 34}" height="32" rx="16" fill="var(--s2)"/><circle cx="16" cy="16" r="7" fill="var(--good)"/><path d="M13 16l2 2 4-4" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="30" y="21" fill="var(--fg)" font-size="13" font-weight="600" font-family="Inter,sans-serif">${t}</text></g>`).join('')}`;
+  return `
+    ${towerG(272, 150, 1.2, 'OFFICE')}
+    ${car(-140, 120, '1.6s', '0s')}
+    <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.7s" dur=".3s" fill="freeze"/><g><animateTransform attributeName="transform" type="translate" values="0 0;64 0" begin="1.9s" dur="1.4s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 0 .3 1"/>${person(226, 270, 1.05)}</g></g>
+    ${road}${lane(false)}`;
+}
+function vIntro() {
+  const i = Math.min(S.introI || 0, INTRO.length - 1); const last = i === INTRO.length - 1;
+  return `<div class="view plain intro">
+    <div class="in-top"><button class="textbtn" data-act="introSkip" style="width:auto;padding:0 16px">Skip</button></div>
+    <div class="in-art"><svg viewBox="0 60 390 260" width="100%" height="100%" aria-hidden="true">${introScene(i)}</svg></div>
+    <div class="in-txt"><h2>${INTRO[i][0]}</h2><p>${INTRO[i][1]}</p></div>
+    <div class="foot"><div class="in-dots" role="tablist" aria-label="Intro">${INTRO.map((_, k) => `<button role="tab" aria-selected="${k === i}" aria-label="Step ${k + 1} of ${INTRO.length}" data-act="introGo" data-v="${k}"><i></i></button>`).join('')}</div>
+      <button class="cta" data-act="${last ? 'introSkip' : 'introNext'}">${last ? 'Get started' : 'Next'}</button></div></div>`;
+}
+function introTick() {
+  clearTimeout(window.__introT);
+  if (S.screen !== 'intro' || (S.introI || 0) >= INTRO.length - 1) return;
+  window.__introT = setTimeout(() => { if (S.screen === 'intro') { S.introI = (S.introI || 0) + 1; render(); } }, 4800);
 }
 function vWelcome() {
   return `<div class="view plain welc">
@@ -1544,14 +1608,14 @@ function sosDown(e) { const b = e.target.closest('#sosHold'); if (!b) return; e.
 function sosUp() { const b = document.getElementById('sosHold'); if (b) b.classList.remove('hold'); clearTimeout(sosT); }
 document.addEventListener('pointerdown', sosDown); document.addEventListener('pointerup', sosUp); document.addEventListener('pointerleave', sosUp, true);
 
-const VIEWS = { home: vHome, route: vRoute, days: vDays, times: vTimes, ride: vRide, plan: vPlan, review: vReview, done: vDone, trip: vTrip, rides: vRides, account: vAccount,
-  splash: vSplash, welcome: vWelcome, phone: vPhone, otp: vOtp, setup: vSetup, perms: vPerms, profile: vProfile, emergency: vEmergency, notifs: vNotifs, receipts: vReceipts, receipt: vReceipt,
+const VIEWS = { home: vHome, route: vRoute, days: vDays, times: vTimes, ride: vRide, plan: vPlan, review: vReview, done: vDone, trip: vTrip, week: vWeek, rides: vRides, account: vAccount,
+  splash: vSplash, intro: vIntro, welcome: vWelcome, phone: vPhone, otp: vOtp, setup: vSetup, perms: vPerms, profile: vProfile, emergency: vEmergency, notifs: vNotifs, receipts: vReceipts, receipt: vReceipt,
   help: vHelp, issue: vIssue, ticket: vTicket, chat: vChat, legal: vLegal, night: vNight, data: vData, deleteAcct: vDelete, past: vPast, pastRide: vPastRide };
 let lastScreen = null;
 function render(animate) {
   const sc0 = document.getElementById('scroll'); const keep = !animate && sc0 ? sc0.scrollTop : 0;
   const changed = S.screen !== lastScreen; lastScreen = S.screen;
-  if (!S.me && !['splash', 'welcome', 'phone', 'otp', 'setup', 'legal'].includes(S.screen)) { S.screen = 'welcome'; S.stack = []; }
+  if (!S.me && !['splash', 'intro', 'welcome', 'phone', 'otp', 'setup', 'legal'].includes(S.screen)) { S.screen = 'welcome'; S.stack = []; }
   const host = document.getElementById('view');
   host.outerHTML = VIEWS[S.screen]().replace('<div class="view', `<div id="view" class="view${changed && animate ? ' enter' : ''}`);
   const sc = document.getElementById('scroll'); if (sc) sc.scrollTop = keep;
@@ -1560,6 +1624,7 @@ function render(animate) {
   document.getElementById('d-next').disabled = !S.sub || !S.trip;
   document.getElementById('d-sun').disabled = !S.sub || S.sub.type !== 'hybrid';
   if (demo.offline && S.screen !== 'splash') document.getElementById('view').insertAdjacentHTML('afterbegin', `<div class="offbar" role="status">${ic.alert(14)} You're offline. Showing saved info.</div>`);
+  if (S.screen === 'intro') introTick();
   saveAccount();
 }
 
@@ -1658,6 +1723,9 @@ function act(a, v) {
     case 'edit': closeSheet(); S.editing = true; return go(v);
     case 'edit2': S.editing = false; return go(v);
     case 'sheet': return openSheet(v);
+    case 'introNext': S.introI = Math.min((S.introI || 0) + 1, INTRO.length - 1); return render();
+    case 'introGo': S.introI = +v; return render();
+    case 'introSkip': clearTimeout(window.__introT); S.stack = []; S.screen = 'welcome'; return render(true);
     case 'sheet2': { const [k, d] = v.split('|'); return openSheet(k, d); }
     case 'sheetDay': return openSheet('day', v);
     case 'closeSheet': return closeSheet();
@@ -1666,6 +1734,7 @@ function act(a, v) {
     case 'tab':
       closeSheet();
       if (v === 'rides') { S.stack = []; S.screen = 'rides'; S.tripsFan = false; render(true); return countUp(); }
+      if (v === 'week') { if (S.screen === 'week') return; S.stack = []; S.screen = 'week'; return render(true); }
       if (v === 'ride') { if (S.screen === 'home') return; S.stack = []; S.screen = 'home'; return render(true); }
       if (v === 'account') { if (S.screen === 'account') return; S.stack = []; S.screen = 'account'; return render(true); }
       return;
@@ -1702,7 +1771,17 @@ function act(a, v) {
     case 'doShift': {
       const [d, m] = v.split('|'); const s = S.sub; const date = +d; const c = s.cal[date];
       if (demo.noCab) { closeSheet(); return notify('No car free later', `Your ${fMin(s.leave)} pickup stays.`, false); }
-      c.pmShift = +m; c.pmEarly = 0; closeSheet(); render(); return notify('Evening pickup moved', `${fDay(date)}: pickup ${fMin(s.leave + +m)} instead of ${fMin(s.leave)}. Same price.`, false);
+      c.pmShift = +m; c.pmEarly = 0; closeSheet(); render(); if (!+m) return notify('Usual time is back', `${fDay(date)}: pickup ${fMin(s.leave)}.`, false); return notify('Evening pickup moved', `${fDay(date)}: pickup ${fMin(s.leave + +m)} instead of ${fMin(s.leave)}. Same price.`, false);
+    }
+    case 'doAmTime': {
+      const [d, a] = v.split('|'); const s = S.sub; const date = +d; const c = s.cal[date]; const arr = +a;
+      const base = s.perDay[wdOf(date)] != null ? s.perDay[wdOf(date)] : s.arrive;
+      if (now() >= skipCutoff(date, 'am')) return closeSheet();
+      if (arr !== base && demo.noCab) { closeSheet(); return notify('No car free then', `Your ${fMin(amPick(s.km, base))} pickup stays.`, false); }
+      if (arr === base) delete c.amArrive; else c.amArrive = arr;
+      if (S.trip && S.trip.date === date && S.trip.leg === 'am') S.trip = { ...S.trip };
+      closeSheet(); render();
+      return arr === base ? notify('Usual time is back', `${fDay(date)}: pickup ${fMin(amPick(s.km, base))}.`, false) : notify('Morning pickup moved', `${fDay(date)}: pickup ${fMin(amPick(s.km, arr))}, at work by ${fMin(arr)}. Same price.`, false);
     }
     case 'doEarly': {
       const [d, m] = v.split('|'); const s = S.sub; const date = +d; const c = s.cal[date];
@@ -1781,7 +1860,7 @@ function boot() {
   setTimeout(() => {
     const ses = LS.get('bloop.session', null);
     if (ses && Date.now() - ses.at < SESSION_DAYS * DAY && ACCOUNTS[ses.phone] && ACCOUNTS[ses.phone].me) { restoreAccount(ses.phone); S.screen = 'home'; }
-    else { if (ses) endSession(); S.screen = 'welcome'; }
+    else { if (ses) endSession(); S.screen = 'intro'; S.introI = 0; }
     S.stack = []; render(true);
   }, 1700);
 }
