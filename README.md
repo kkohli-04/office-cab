@@ -6,6 +6,7 @@ Subscription office commute in Bengaluru: own EV cabs and e-autos, weekly or mon
 |---|---|
 | `app/` | The rider app. `index.html` is the single-file prototype; `src/` has its sources (app.js, more.js, styles, server-link.js). |
 | `backend/` | Node.js API, PostgreSQL schema and migrations, background jobs, tests and docs. Serves the app with live data. See `backend/README.md`. |
+| `mobile/` | The Android and iPhone app (Expo). Uses the same API. See `mobile/README.md`. |
 | `design-ideas/` | Design exploration pages (time slots, plan, landing, home states, new-user screen…). |
 | `docs/` | Product flowchart. |
 
